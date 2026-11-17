@@ -5,6 +5,8 @@
 
 # File formats
 *.pdf
+# Input hashes of built lecture PDFs (tools/build_site.py --pdf skips unchanged lectures)
+.*.pdf.hash
 
 # Pre-conversion copies of lectures (kept on disk for tools/convert_legacy.py; git history keeps old versions)
 lectures/_archive/

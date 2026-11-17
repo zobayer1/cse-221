@@ -6,16 +6,19 @@
   var lec = function (dir) { return S.lectures.filter(function (l) { return l.dir === dir; })[0]; };
   var slideUrl = function (dir, n) { return 'slides.html?l=' + encodeURIComponent(dir) + (n > 1 ? '#' + n : ''); };
   var simUrl = function (s) { return 'sim.html?s=' + encodeURIComponent(s.id); };
+  S.practice = S.practice || [];
+  var practiceFor = function (dir) { return S.practice.filter(function (p) { return p.lecture === dir; }); };
+  var prUrl = function (p) { return 'practice.html?p=' + encodeURIComponent(p.id); };
   var page = document.body.getAttribute('data-page');
 
   // Header and footer.
   var top = document.createElement('header');
   top.className = 'top';
-  var nav = [['index.html#lectures', 'Lectures'], ['index.html#simulators', 'Simulators'], ['glossary.html', 'Glossary']];
+  var nav = [['index.html#lectures', 'Lectures'], ['index.html#simulators', 'Simulators'], ['index.html#practice', 'Practice'], ['glossary.html', 'Glossary']];
   top.innerHTML = '<div class="in"><a class="brand" href="index.html">' + esc(C.code) + ' · ' + esc(C.name) + '</a><nav>' +
     nav.map(function (n) { return '<a href="' + n[0] + '"' + (page === 'glossary' && n[1] === 'Glossary' ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('') +
     '</nav></div>';
-  var bare = page === 'viewer' || page === 'sim';
+  var bare = page === 'viewer' || page === 'sim' || page === 'practice';
   if (!bare) document.body.insertBefore(top, document.body.firstChild);
   var CC = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
   if (!bare) {
@@ -25,8 +28,8 @@
       '<a href="' + esc(C.repo) + '">Source on GitHub</a></div><div class="lic">' +
       '<p>© 2026 ' + esc(C.instructor) + '. The course materials on this site are licensed under the <a href="' + CC + '" rel="license">' +
       'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>. ' +
-      'You may share and adapt them for non-commercial purposes if you give credit and share your adaptations under the same license.</p>' +
-      '<p>The simulators are under the <a href="simulations/LICENSE.txt">MIT License</a>. ' +
+      'You may share and adapt them for non-commercial purposes if you give credit and share your adaptations under the same license. ' +
+      'The simulators are under the <a href="simulations/LICENSE.txt">MIT License</a>. ' +
       'The BRAC University logo and the textbook cover images belong to their owners.</p></div></div>';
     document.body.appendChild(foot);
   } else {
@@ -54,12 +57,15 @@
     q('#hero').innerHTML = '<div><h1>' + esc(C.code) + ' – ' + esc(C.name) + '</h1><p>' + esc(C.dept) + '<br>' +
       esc(C.instructor) + ' (' + esc(C.initials) + ')</p></div>';
 
-    q('#lectures .lecs').innerHTML = S.lectures.map(function (l) {
-      var sims = (l.simulators || []).map(sim).filter(Boolean);
-      return '<div class="lec"><div class="n">' + esc(l.num) + '</div><div><h3><a href="' + slideUrl(l.dir, 1) + '">' + esc(l.title) + '</a></h3>' +
-        '<p>' + esc(l.topics) + ' · ' + l.total + ' slides</p>' +
-        (sims.length ? '<div class="chips">' + sims.map(function (s) { return '<a class="chip" href="' + simUrl(s) + '">▶ ' + esc(s.title) + ' simulator</a>'; }).join('') + '</div>' : '') +
-        '</div><div class="acts"><a class="btn pri" href="' + slideUrl(l.dir, 1) + '">View slides</a>' +
+    q('#lectures .grid').innerHTML = S.lectures.map(function (l) {
+      var sims = (l.simulators || []).map(sim).filter(Boolean), prs = practiceFor(l.dir);
+      var chips = sims.map(function (s) { return '<a class="chip" href="' + simUrl(s) + '">▶ ' + esc(s.title) + '</a>'; })
+        .concat(prs.map(function (p) { return '<a class="chip" href="' + prUrl(p) + '">✎ Practice</a>'; }));
+      return '<div class="card"><div class="k">' + esc(l.num || 'Start here') + ' · ' + l.total + ' slides</div>' +
+        '<h3><a href="' + slideUrl(l.dir, 1) + '">' + esc(l.title) + '</a></h3>' +
+        '<p class="clamp" title="' + esc(l.topics) + '">' + esc(l.topics) + '</p>' +
+        (chips.length ? '<div class="chips">' + chips.join('') + '</div>' : '') +
+        '<div class="acts"><a class="btn pri" href="' + slideUrl(l.dir, 1) + '">View slides</a>' +
         pdfBtn(l.pdf && 'lectures/' + l.dir + '/' + l.pdf) + '</div></div>';
     }).join('');
 
@@ -68,6 +74,15 @@
       return '<div class="card"><div class="k">' + esc(used.map(function (l) { return l.num; }).join(', ') || 'Simulator') + '</div>' +
         '<h3><a href="' + simUrl(s) + '">' + esc(s.title) + '</a></h3><p>' + esc(s.desc) + '</p>' +
         '<div class="acts"><a class="btn pri" href="' + simUrl(s) + '">Open</a><a class="btn" href="' + esc(s.file) + '" download>Download</a></div></div>';
+    }).join('');
+
+    q('#practice').hidden = !S.practice.length;
+    q('#practice .grid').innerHTML = S.practice.map(function (p) {
+      var l = p.lecture && lec(p.lecture);
+      return '<div class="card"><div class="k">' + esc(l ? l.num : 'Practice') + '</div>' +
+        '<h3><a href="' + prUrl(p) + '">' + esc(p.title) + '</a></h3>' +
+        (l ? '<p>Practice for <a href="' + slideUrl(l.dir, 1) + '">' + esc(l.title) + '</a></p>' : '') +
+        '<div class="acts"><a class="btn pri" href="' + prUrl(p) + '">Open</a>' + pdfBtn(p.pdf) + '</div></div>';
     }).join('');
   };
 
@@ -215,6 +230,40 @@
     });
     // The simulator uses the arrow keys, Space, Home and End itself, so give it the focus.
     frame.addEventListener('load', function () { frame.focus(); });
+    frame.src = M.file;
+  };
+
+  R.practice = function () {
+    var id = new URLSearchParams(location.search).get('p');
+    var all = S.practice, M = all.filter(function (p) { return p.id === id; })[0] || all[0], k = all.indexOf(M);
+    var P = all[k - 1], N = all[k + 1], L = M.lecture && lec(M.lecture);
+    var frame = document.getElementById('frame'), sel = document.getElementById('sel');
+
+    document.title = M.title + ' – ' + C.code;
+    document.getElementById('ttl').innerHTML = (L ? '<small>' + esc(L.num || L.title) + '</small>' : '') + esc(M.title);
+    sel.innerHTML = all.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.title) + '</option>'; }).join('');
+    sel.value = M.id;
+    sel.addEventListener('change', function () { location.href = 'practice.html?p=' + encodeURIComponent(sel.value); });
+    [['prev', P, 'Previous'], ['next', N, 'Next']].forEach(function (b) {
+      var el = document.getElementById(b[0]);
+      el.disabled = !b[1];
+      if (b[1]) { el.title = b[2] + ': ' + b[1].title; el.addEventListener('click', function () { location.href = prUrl(b[1]); }); }
+    });
+    if (L) {
+      var sl = document.getElementById('slides');
+      sl.hidden = false;
+      sl.href = slideUrl(L.dir, 1);
+      sl.title = 'Slides: ' + (L.num ? L.num + ': ' : '') + L.title;
+      sl.textContent = (L.num || 'Lecture') + ' slides';
+    }
+    document.getElementById('open').href = M.file;
+    var dl = document.getElementById('dl');
+    if (M.pdf) dl.href = M.pdf; else dl.remove();
+    var stage = document.getElementById('stage');
+    document.getElementById('fs').addEventListener('click', function () {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (stage.requestFullscreen) stage.requestFullscreen();
+    });
     frame.src = M.file;
   };
 

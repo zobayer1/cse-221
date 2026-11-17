@@ -2,13 +2,15 @@
 """Build the course website into _site/ (or another folder).
 
     tools/build_site.py            # copy pages and published materials into _site/
-    tools/build_site.py --pdf      # also build every lecture PDF first
+    tools/build_site.py --pdf      # also build the lecture PDFs whose slides changed
+    tools/build_site.py --pdf --force  # rebuild every lecture PDF
     tools/build_site.py --out DIR  # write somewhere else
 
-What gets published is listed in site/content.json: lectures and simulators whose entry has
-"released": true. Quizzes and assignments are never put on the website (their entries in
-content.json are used by tools/sync_drive.sh only), and neither are term, section, room or
-consultation details. Lecture titles and slide counts come from
+What gets published is listed in site/content.json: lectures, simulators and practice sheets
+whose entry has "released": true. Practice sheets are copied with the term and section taken out
+of their header, and their site PDF is printed from that copy. Quizzes and assignments are never
+put on the website (their entries in content.json are used by tools/sync_drive.sh only), and
+neither are term, section, room or consultation details. Lecture titles and slide counts come from
 each deck.js, and slide titles from each slide's .frametitle.
 
 Preview with:  python3 -m http.server -d _site 8000
@@ -33,6 +35,17 @@ def warn(msg):
 
 def make_pdf(*args):
     subprocess.run([str(ROOT / 'tools' / 'make_pdf.sh'), *map(str, args)], check=True)
+
+
+def lecture_hash(folder):
+    """Hash everything a lecture PDF is made from: its slides, deck.js, thumbs/, the shared theme
+    and make_pdf.sh. The PDF is rebuilt only when this changes (stored in .LectureNN.pdf.hash)."""
+    files = [*folder.glob('slide*.html'), folder / 'deck.js', *folder.glob('thumbs/**/*'),
+             *(ROOT / 'lectures' / 'theme').rglob('*'), ROOT / 'tools' / 'make_pdf.sh']
+    h = hashlib.sha1()
+    for f in sorted(f for f in files if f.is_file()):
+        h.update(f.relative_to(ROOT).as_posix().encode() + b'\0' + f.read_bytes() + b'\0')
+    return h.hexdigest()
 
 
 def read_deck(folder):
@@ -65,6 +78,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out', default=str(ROOT / '_site'))
     ap.add_argument('--pdf', action='store_true', help='build the PDFs with tools/make_pdf.sh first')
+    ap.add_argument('--force', action='store_true', help='with --pdf, rebuild lecture PDFs even if unchanged')
     a = ap.parse_args()
 
     out = Path(a.out).resolve()
@@ -94,14 +108,20 @@ def main():
         deck = read_deck(d)
         if deck['total'] != len(slides):
             warn(f"{lec['dir']}/deck.js says total {deck['total']}, found {len(slides)} slides")
+        pdf = d / f"{lec['dir']}.pdf"
         if a.pdf:
-            make_pdf(lec['dir'])
+            stamp = d / f".{pdf.name}.hash"
+            digest = lecture_hash(d)
+            if not a.force and pdf.exists() and stamp.exists() and stamp.read_text().strip() == digest:
+                print(f"{lec['dir']}: PDF up to date")
+            else:
+                make_pdf(lec['dir'])
+                stamp.write_text(digest + '\n')
         dst = out / 'lectures' / lec['dir']
         for f in slides + [d / 'deck.js']:
             copy(f, dst / f.name)
         if (d / 'thumbs').is_dir():
             copy(d / 'thumbs', dst / 'thumbs')
-        pdf = d / f"{lec['dir']}.pdf"
         if pdf.exists():
             copy(pdf, dst / pdf.name)
         else:
@@ -133,11 +153,36 @@ def main():
         if f.name.removesuffix('_simulator.html') not in listed:
             warn(f'simulations/{f.name} is not listed in site/content.json')
 
+    # Practice sheets: A4 pages with worked answers. They load fonts and the logo from
+    # ../../lectures/theme, so they keep their assignments/practice/ path.
+    practice = []
+    for pr in content.get('practice', []):
+        if not pr.get('released'):
+            continue
+        f = ROOT / 'assignments' / pr['dir'] / pr['paper']
+        if not f.exists():
+            warn(f'missing practice sheet {f.name}')
+            continue
+        src = re.sub(r'\s*·\s*(?:Fall|Spring|Summer)\s+\d{4}\s*·\s*Section\s+\d+', '', f.read_text(encoding='utf-8'))
+        if re.search(r'\b(?:Fall|Spring|Summer)\s+\d{4}|\bSection\s+\d+', src):
+            sys.exit(f'error: {f.name} still names a term or section')
+        dst = out / 'assignments' / pr['dir'] / pr['paper']
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(src, encoding='utf-8')
+        pdf = dst.with_suffix('.pdf')
+        if a.pdf:
+            make_pdf(dst)
+        elif not pdf.exists():
+            warn(f'no PDF for practice sheet {f.name} (run with --pdf)')
+        practice.append({'id': Path(pr['paper']).stem, 'title': pr['title'], 'lecture': pr.get('lecture'),
+                         'file': f"assignments/{pr['dir']}/{pr['paper']}",
+                         'pdf': f"assignments/{pr['dir']}/{pdf.name}" if pdf.exists() else None})
+
     assert not list(out.rglob('instructor')), 'instructor/ folder leaked into the site'
 
     # Only public course details: no term, section, rooms or hours.
     course = {k: content['course'][k] for k in ('code', 'name', 'dept', 'instructor', 'initials', 'repo')}
-    data = {'course': course, 'lectures': lectures, 'simulators': sims, 'links': content['links'],
+    data = {'course': course, 'lectures': lectures, 'simulators': sims, 'practice': practice, 'links': content['links'],
             'glossary': sorted(glossary, key=lambda t: t['term'].lower())}
     (out / 'assets' / 'data.js').write_text(
         '// Generated by tools/build_site.py from site/content.json and site/glossary.json.\n'
@@ -154,7 +199,7 @@ def main():
         page.write_text(src, encoding='utf-8')
 
     size = sum(p.stat().st_size for p in out.rglob('*') if p.is_file()) / 2**20
-    print(f'wrote {out} ({len(lectures)} lectures, {len(sims)} simulators, {size:.1f} MB)')
+    print(f'wrote {out} ({len(lectures)} lectures, {len(sims)} simulators, {len(practice)} practice sheets, {size:.1f} MB)')
 
 
 if __name__ == '__main__':

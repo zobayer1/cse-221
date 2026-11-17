@@ -8,7 +8,7 @@
 @font-face { font-family:'CMU Typewriter Text'; font-weight:400; src:url(../lectures/theme/fonts/cmu-typewriter-text-500-roman.woff2) format('woff2'); }
 @font-face { font-family:'KaTeX_Main'; font-weight:400; src:url(../lectures/theme/fonts/KaTeX_Main-Regular.woff2) format('woff2'); }
 
-:root {
+:root { --gut:clamp(16px, 3vw, 48px);
   --blue:#2B5BAA; --blue-d:#1F4A8F; --tint:#E9EEF7; --tint-2:#F4F6FB;
   --bg:#F7F8FA; --card:#fff; --ink:#111; --muted:#5B5E63; --rule:#D5D8DD; --stage:#d9dbde;
   --sans:'CMU Sans Serif','KaTeX_Main',system-ui,sans-serif; --serif:'CMU Serif','KaTeX_Main',Georgia,serif; --mono:'CMU Typewriter Text','KaTeX_Main',monospace;
@@ -29,7 +29,7 @@ code { font-family:var(--mono); }
 
 /* Header: a title bar like the slides' .frametitle */
 .top { background:#2B5BAA; color:#fff; }
-.top .in { max-width:1080px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+.top .in { margin:0 auto; padding:14px var(--gut); display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
 .brand { color:#fff; font-family:var(--serif); font-weight:700; font-size:22px; white-space:nowrap; }
 .brand:hover { text-decoration:none; }
 .brand small { font-family:var(--sans); font-weight:400; font-size:14px; opacity:.85; margin-left:8px; }
@@ -37,7 +37,7 @@ code { font-family:var(--mono); }
 .top nav a { color:#fff; opacity:.88; font-size:16px; }
 .top nav a:hover, .top nav a.on { opacity:1; text-decoration:underline; text-underline-offset:4px; }
 
-main { max-width:1080px; margin:0 auto; padding:0 16px 48px; }
+main { margin:0 auto; padding:0 var(--gut) 48px; }
 .hero { padding:40px 0 28px; border-bottom:1px solid var(--rule); }
 .hero h1 { font-family:var(--serif); font-size:40px; line-height:1.1; }
 .hero p { color:var(--muted); margin-top:6px; }
@@ -52,6 +52,7 @@ h2 small { font-family:var(--sans); font-weight:400; font-size:15px; color:var(-
 .card h3 { font-family:var(--serif); font-size:21px; line-height:1.2; }
 .card h3 a { color:var(--ink); }
 .card p { color:var(--muted); font-size:15px; }
+.card p.clamp { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; }
 .card .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px; }
 
 .btn { display:inline-block; font:inherit; font-size:15px; padding:5px 12px; border:1px solid var(--blue); color:var(--blue); background:transparent; cursor:pointer; line-height:1.4; }
@@ -61,19 +62,10 @@ h2 small { font-family:var(--sans); font-weight:400; font-size:15px; color:var(-
 .chip { font-size:13px; padding:1px 8px; background:var(--tint); color:var(--blue); }
 .chips { display:flex; flex-wrap:wrap; gap:6px; }
 
-/* Lecture rows */
-.lecs { display:flex; flex-direction:column; border-top:1px solid var(--rule); }
-.lec { display:grid; grid-template-columns:110px 1fr auto; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--rule); align-items:start; }
-.lec .n { font-family:var(--serif); font-size:15px; color:var(--muted); padding-top:4px; }
-.lec h3 { font-family:var(--serif); font-size:22px; line-height:1.2; }
-.lec h3 a { color:var(--ink); }
-.lec p { color:var(--muted); font-size:15px; margin-top:4px; }
-.lec .chips { margin-top:8px; }
-.lec .acts { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
 
 .empty { color:var(--muted); font-style:italic; }
 .foot { border-top:1px solid var(--rule); margin-top:48px; font-size:13px; color:var(--muted); }
-.foot .in { max-width:1080px; margin:0 auto; padding:20px 16px 28px; display:grid; grid-template-columns:180px 1fr; gap:12px 32px; }
+.foot .in { margin:0 auto; padding:20px var(--gut) 28px; display:grid; grid-template-columns:180px 1fr; gap:12px 32px; }
 .foot .side { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
 .foot .lic p { margin-bottom:6px; }
 .cc { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border:1px solid currentColor; color:var(--muted); white-space:nowrap; }
@@ -98,9 +90,6 @@ dl.gl > div:target { background:var(--tint-2); }
   .brand small { display:block; margin-left:0; }
   .top nav { margin-left:0; }
   h2 small { display:block; margin-left:0; }
-      .lec .n:empty { display:none; }
-  .lec { grid-template-columns:1fr; }
-    .lec .acts { justify-content:flex-start; }
   dl.gl > div { grid-template-columns:1fr; }
   .foot .in { grid-template-columns:1fr; }
   .foot .side { flex-direction:row; align-items:center; gap:14px; }
