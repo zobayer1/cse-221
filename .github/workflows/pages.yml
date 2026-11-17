@@ -19,11 +19,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install pdfunite
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
       # Lecture PDFs from earlier runs, with their input hashes: only changed lectures are rebuilt.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             lectures/*/Lecture*.pdf
@@ -32,7 +32,7 @@ jobs:
           restore-keys: lecture-pdfs-
       - name: Build site and PDFs
         run: python3 tools/build_site.py --pdf
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -44,4 +44,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
