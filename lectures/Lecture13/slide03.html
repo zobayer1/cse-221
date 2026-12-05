@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted graphs</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.wg { display:grid; grid-template-columns:500px minmax(0,1fr); gap:56px; align-items:center; }
+.wg .block { font-size:25px; line-height:1.45; }
+.nw { white-space:nowrap; }
+.wg ul.items { margin-top:22px; font-size:23px; line-height:1.4; }
+.wg ul.items > li { margin:12px 0; }
+.wg ul.items .ex { color:var(--muted); }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Weighted graphs</div>
+<div class="frame">
+<div class="wg"><div><svg data-figure viewBox="0 0 540 290" width="500" height="268.5" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><line x1="122" y1="170" x2="418" y2="170" stroke="#000" stroke-width="2.4"/><line x1="270" y1="96" x2="270" y2="146" stroke="#2B5BAA" stroke-width="1.6"/><text x="270" y="82" text-anchor="middle" font-size="24" fill="#2B5BAA" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1">weight <tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">w</tspan><tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">(</tspan><tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">u</tspan><tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">, </tspan><tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">v</tspan><tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">) = 4</tspan></text><line x1="170" y1="176" x2="170" y2="230" stroke="#555" stroke-width="1.6"/><text x="170" y="258" text-anchor="middle" font-size="24" fill="#555" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1">edge <tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">(</tspan><tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">u</tspan><tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">, </tspan><tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">v</tspan><tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">)</tspan></text><line x1="450" y1="208" x2="450" y2="230" stroke="#555" stroke-width="1.6"/><text x="450" y="258" text-anchor="middle" font-size="24" fill="#555" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1">vertex</text><rect x="248" y="148" width="44" height="44" fill="#fff"/><text x="270" y="183" text-anchor="middle" font-size="38" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">4</text><circle cx="90" cy="170" r="32" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="90" y="180.9" text-anchor="middle" font-size="32" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">u</text><circle cx="450" cy="170" r="32" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="450" y="180.9" text-anchor="middle" font-size="32" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">v</text></svg></div><div>
+<div class="block"><div class="bt">Definition</div><div class="bb">A <b>weighted graph</b> is a graph <var>G</var> = (<var>V</var>, <var>E</var>) with a <b>weight function</b> <var>w</var> : <var>E</var> → <b class="rm">R</b> that gives every edge <span class="nw">(<var>u</var>, <var>v</var>)</span> a real number <span class="nw"><var>w</var>(<var>u</var>, <var>v</var>)</span>, its <b>weight</b>.</div></div>
+<ul class="items">
+<li>The weight is the cost of using the edge: <span class="ex">kilometers, minutes, taka.</span></li>
+<li>Weights are usually positive, but zero and negative weights are allowed.</li>
+<li>Unweighted is the case where every weight is 1, so BFS just counted edges.</li>
+</ul>
+</div></div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

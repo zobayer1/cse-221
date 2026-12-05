@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Bellman–Ford?</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+table.cmp { font-size:23px; }
+table.cmp th, table.cmp td { padding:9px 14px; line-height:1.3; }
+table.cmp th { font-size:24px; }
+table.cmp td:first-child { color:var(--muted); white-space:nowrap; }
+table.cmp td.bad { color:#C62828; }
+table.cmp td.good { color:var(--green); font-weight:700; }
+.wb .block { margin-top:24px; }
+.wb .block .bb { font-size:22px; line-height:1.45; }
+.wb .block .bb .q { font-style:italic; }
+.wba { margin-top:22px; text-align:center; font-size:25px; font-weight:700; color:var(--blue); }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Why Bellman–Ford?</div>
+<div class="frame">
+<div class="wb">
+<table class="tab cmp">
+<tr><th></th><th>Dijkstra</th><th>Bellman–Ford</th></tr>
+<tr><td>Weights</td><td>every <var>w</var>(<var>u</var>, <var>v</var>) ≥ 0</td><td class="good">any, negative too</td></tr>
+<tr class="sep"><td>When does it stop?</td><td>when <var>Q</var> is empty</td><td class="good">always: <var>n</var> − 1 rounds, then one check</td></tr>
+<tr class="sep"><td>Negative-weight cycle</td><td class="bad">loops forever</td><td class="good">stops and returns FALSE: a bonus</td></tr>
+<tr class="sep"><td>Time</td><td class="good"><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>V</var>)</td><td><var>O</var>(<var>VE</var>)</td></tr>
+</table>
+<div class="block"><div class="bt">Negative weights but no negative cycle: why not Dijkstra?</div><div class="bb">We cannot know there is no negative-weight cycle until we look. If there is one, Dijkstra never ends, and the Introduction’s rule for every algorithm is <b>Finiteness</b>: <span class="q">“Stops after a finite number of steps, for every valid input.”</span> An algorithm that might never end is a wrong algorithm.</div></div>
+<p class="wba">All weights ≥ 0: Dijkstra. Any negative weight: Bellman–Ford.</p>
+</div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

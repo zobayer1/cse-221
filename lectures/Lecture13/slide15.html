@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if we take vertices in the wrong order?</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.wo { display:grid; grid-template-columns:460px minmax(0,1fr); gap:56px; align-items:center; }
+.wo h3 { font-size:23px; font-weight:700; }
+.wo h3 span { font-weight:400; font-size:19px; color:var(--muted); display:block; margin-top:2px; }
+.wo .sq + .sq { margin-top:28px; }
+.tks { display:flex; margin-top:10px; }
+.tks > span { width:56px; height:62px; border:1.5px solid var(--ink); margin-left:-1.5px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05; background:#fff; }
+.tks > span:first-child { margin-left:0; }
+.tks var { font-size:27px; }
+.tks small { font-family:var(--serif); font-size:19px; color:var(--muted); }
+.tks > span.st { background:var(--red-t); color:var(--red); }
+.tks > span.st small { color:var(--red); text-decoration:line-through; }
+.wo .ct { font-size:20px; color:var(--muted); margin-top:6px; }
+.wo .ct b { color:var(--red); } .wo .ct b.ok { color:var(--blue); }
+.woa { margin-top:30px; text-align:center; font-size:24px; line-height:1.45; }
+.woa .m { color:var(--muted); font-size:21px; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">What if we take vertices in the wrong order?</div>
+<div class="frame">
+<div class="wo"><div><svg data-figure viewBox="0 0 490 280" width="460" height="262.9" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><line x1="77" y1="177.1" x2="253.5" y2="227.6" stroke="#000" stroke-width="2.4"/><polygon points="265,230.9 250.6,234 254.4,220.6" fill="#000"/><line x1="72.3" y1="153.8" x2="170.3" y2="75.7" stroke="#000" stroke-width="2.4"/><polygon points="179.7,68.2 173.9,81.8 165.1,70.8" fill="#000"/><line x1="211.3" y1="75.4" x2="273.4" y2="203.8" stroke="#000" stroke-width="2.4"/><polygon points="278.7,214.6 266.7,205.9 279.3,199.8" fill="#000"/><line x1="226" y1="52" x2="342" y2="52" stroke="#000" stroke-width="2.4"/><polygon points="354,52 341,59 341,45" fill="#000"/><line x1="368.7" y1="75.4" x2="306.6" y2="203.8" stroke="#000" stroke-width="2.4"/><polygon points="301.3,214.6 300.7,199.8 313.3,205.9" fill="#000"/><line x1="316" y1="238" x2="412" y2="238" stroke="#000" stroke-width="2.4"/><polygon points="424,238 411,245 411,231" fill="#000"/><rect x="158.2" y="188" width="25.5" height="32" fill="#fff"/><text x="171" y="213.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">9</text><rect x="113.2" y="95" width="25.5" height="32" fill="#fff"/><text x="126" y="120.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">1</text><rect x="232.2" y="129" width="25.5" height="32" fill="#fff"/><text x="245" y="154.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">6</text><rect x="277.2" y="36" width="25.5" height="32" fill="#fff"/><text x="290" y="61.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">1</text><rect x="322.2" y="129" width="25.5" height="32" fill="#fff"/><text x="335" y="154.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">1</text><rect x="357.2" y="222" width="25.5" height="32" fill="#fff"/><text x="370" y="247.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">1</text><circle cx="52" cy="170" r="26" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="52" y="179" text-anchor="middle" font-size="27" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">s</text><circle cx="200" cy="52" r="26" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="200" y="61" text-anchor="middle" font-size="27" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">b</text><circle cx="380" cy="52" r="26" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="380" y="61" text-anchor="middle" font-size="27" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">c</text><circle cx="290" cy="238" r="26" fill="#fff" stroke="#2B5BAA" stroke-width="3.4"/><text x="290" y="247" text-anchor="middle" font-size="27" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">a</text><circle cx="450" cy="238" r="26" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="450" y="247" text-anchor="middle" font-size="27" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">t</text></svg></div><div>
+<div class="sq"><h3>Queue order<span>take the front, relax its edges, put a vertex back if its <var>v.d</var> drops</span></h3><div class="tks"><span><var>s</var><small>0</small></span><span class="st"><var>a</var><small>9</small></span><span><var>b</var><small>1</small></span><span class="st"><var>t</var><small>10</small></span><span class="st"><var>a</var><small>7</small></span><span><var>c</var><small>2</small></span><span class="st"><var>t</var><small>8</small></span><span><var>a</var><small>3</small></span><span><var>t</var><small>4</small></span></div>
+<p class="ct"><b>9 takes</b>: <var>a</var> and <var>t</var> are taken 3 times each. Red: taken too early.</p></div>
+<div class="sq"><h3>Lowest <var>v.d</var> first</h3><div class="tks"><span><var>s</var><small>0</small></span><span><var>b</var><small>1</small></span><span><var>c</var><small>2</small></span><span><var>a</var><small>3</small></span><span><var>t</var><small>4</small></span></div>
+<p class="ct"><b class="ok">5 takes</b>: each vertex once, when its <var>v.d</var> is final.</p></div>
+</div></div>
+<p class="woa"><var>a</var> has 3 incoming edges. Each gave <var>a</var> a lower <var>a.d</var>, and <var>a</var> was taken once per value: 3 times.<br><span class="m">Every retake of <var>a</var> relaxes <var>a</var> → <var>t</var> again, so the extra work ripples downstream.</span></p>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does a negative weight make sense?</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.rl { display:grid; grid-template-columns:540px minmax(0,1fr); gap:44px; align-items:center; }
+.rl .ld { font-size:22px; line-height:1.4; margin-bottom:16px; }
+.rl .ld .m { color:var(--muted); }
+.rl table.tab { font-size:22px; }
+.rl table.tab td, .rl table.tab th { padding:7px 10px; }
+.rl table.tab td.r { font-family:var(--serif); text-align:right; white-space:nowrap; }
+.rl table.tab tr.best td { color:var(--blue); font-weight:700; }
+.rl .note { margin-top:12px; font-size:20px; color:var(--muted); line-height:1.4; }
+.rla { margin-top:28px; text-align:center; font-size:26px; font-weight:700; color:var(--blue); }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">When does a negative weight make sense?<span class="ftag">Think</span></div>
+<div class="frame">
+<div class="rl"><div><svg data-figure viewBox="0 0 560 300" width="540" height="289.3" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><line x1="97.7" y1="157" x2="184.3" y2="99.6" stroke="#000" stroke-width="2.4"/><polygon points="194.3,93 187.3,106 179.6,94.3" fill="#000"/><line x1="122" y1="190.2" x2="418.7" y2="254.7" stroke="#000" stroke-width="2.4"/><polygon points="430.4,257.2 416.2,261.3 419.2,247.6" fill="#000"/><line x1="253.2" y1="93" x2="443.3" y2="239.7" stroke="#000" stroke-width="2.4"/><polygon points="452.8,247 438.2,244.6 446.8,233.5" fill="#000"/><line x1="480" y1="93" x2="480" y2="235" stroke="#000" stroke-width="2.4"/><polygon points="480,247 473,234 487,234" fill="#000"/><line x1="294.8" y1="72" x2="405.6" y2="72" stroke="#C62828" stroke-width="3.4"/><polygon points="417.6,72 404.6,79 404.6,65" fill="#C62828"/><rect x="125.5" y="109" width="41" height="32" fill="#fff"/><text x="146" y="134.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">30</text><rect x="219.4" y="199.8" width="41" height="32" fill="#fff"/><text x="239.9" y="225" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">90</text><rect x="319.8" y="144.2" width="41" height="32" fill="#fff"/><text x="340.3" y="169.4" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">50</text><rect x="459.5" y="154" width="41" height="32" fill="#fff"/><text x="480" y="179.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">40</text><rect x="309" y="56" width="88" height="32" fill="#fff"/><text x="353" y="81.2" text-anchor="middle" font-size="27" fill="#C62828" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">−100</text><rect x="14" y="157" width="104" height="42" rx="21" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="66" y="185.5" text-anchor="middle" font-size="22" fill="#000" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1">BRACU</text><rect x="161.2" y="51" width="129.6" height="42" rx="21" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="226" y="79.5" text-anchor="middle" font-size="22" fill="#000" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1">Gulshan</text><rect x="421.6" y="51" width="116.8" height="42" rx="21" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="480" y="79.5" text-anchor="middle" font-size="22" fill="#000" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1">Banani</text><rect x="434.4" y="247" width="91.2" height="42" rx="21" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="480" y="275.5" text-anchor="middle" font-size="22" fill="#000" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1">Home</text><text x="353" y="32" text-anchor="middle" font-size="18" fill="#C62828" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1">a parcel: fuel 20, pay 120</text></svg></div><div>
+<p class="ld">A delivery rider heads home. <b>Weight = taka spent</b> on a leg. <span class="m">Fuel costs money, but a leg with a paid parcel earns more than its fuel: 20 − 120 = −100.</span></p>
+<table class="tab">
+<tr><th>Route home</th><th class="r">Taka</th></tr>
+<tr><td>direct</td><td class="r">90</td></tr>
+<tr><td>via Gulshan</td><td class="r">30 + 50 = 80</td></tr>
+<tr class="best"><td>via Gulshan and Banani</td><td class="r">30 − 100 + 40 = −30</td></tr>
+</table>
+<p class="note">The cheapest route ends 30 taka <b>up</b>. Sample values.</p>
+</div></div>
+<p class="rla">What if some loop of roads paid you every time around it?</p>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

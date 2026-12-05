@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A weighted graph you use every day</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.gm { display:grid; grid-template-columns:400px minmax(0,1fr); gap:48px; align-items:center; }
+.gm .shot { position:relative; }
+.gm .shot img { display:block; width:100%; border-radius:4px; box-shadow:0 0 0 1px rgba(0,0,0,.18), 0 6px 16px rgba(0,0,0,.12); }
+.gm .rb { position:absolute; width:38px; height:38px; border-radius:50%; background:var(--blue); color:#fff; font-family:var(--serif); font-weight:700; font-size:24px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px #fff; }
+.gm .cards { position:relative; width:480px; margin-left:54px; }
+.gm .cards .rb { left:-54px; }
+.gm .from { font-size:22px; color:var(--muted); margin-bottom:12px; }
+.gm ul.items { margin-top:26px; font-size:23px; line-height:1.4; }
+.gm ul.items > li { margin:8px 0; }
+.gm .ask { margin-top:22px; font-size:30px; font-weight:700; color:var(--blue); }
+.gm .src { margin-top:16px; font-size:15px; color:var(--muted); line-height:1.4; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">A weighted graph you use every day<span class="ftag">Discuss</span></div>
+<div class="frame">
+<div class="gm"><div class="shot"><img src="thumbs/gmaps-uttara-map.jpg" alt="Google Maps: two driving routes from BRAC University to Uttara, one west through Mirpur Cantonment and one north along N3 past the airport"><span class="rb" style="left:10px; top:300px">A</span><span class="rb" style="left:348px; top:420px">B</span></div><div>
+<p class="from">BRAC University to Uttara by car:</p>
+<div class="cards shot"><img src="thumbs/gmaps-uttara-routes.jpg" alt="Route A via Ahmed Sofa Sarani, 1 hr 5 min, 18.8 km; route B via N3, 1 hr 7 min, 15.3 km"><span class="rb" style="top:60px">A</span><span class="rb" style="top:191px">B</span></div>
+<ul class="items">
+<li>Junctions are <b>vertices</b>.</li>
+<li>Road segments are <b>edges</b>, directed: one-way roads exist, and each direction has its own traffic.</li>
+<li>A segment’s travel time (or length) is its <b>weight</b>.</li>
+</ul>
+<p class="ask">Which route is shorter?</p>
+<p class="src">Google Maps, 5 December 2026, live traffic. The third, lighter line is a slower variant of B.</p>
+</div></div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

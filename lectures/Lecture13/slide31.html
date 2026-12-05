@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The diameter of a graph</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.dm .block .bb { font-size:23px; line-height:1.4; }
+.dm2 { display:grid; grid-template-columns:auto auto; justify-content:center; gap:90px; margin-top:12px; text-align:center; }
+.dm2 p { font-size:21px; margin-top:-6px; }
+.dm2 p b { color:var(--blue); }
+.dm ul.items { margin-top:14px; font-size:22px; line-height:1.4; }
+.dm ul.items > li { margin:8px 0; }
+.dm ul.items .m { color:var(--muted); }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">The diameter of a graph</div>
+<div class="frame">
+<div class="dm">
+<div class="block"><div class="bt">Definition</div><div class="bb">The <b>diameter</b> of a connected graph is the largest shortest-path distance between any two of its vertices, counting edges, as BFS does.</div></div>
+<div class="dm2"><div><svg data-figure viewBox="0 0 300 220" width="250" height="183.3" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><line x1="150" y1="95" x2="150" y2="45" stroke="#000" stroke-width="2.4"/><line x1="165" y1="110" x2="235" y2="110" stroke="#000" stroke-width="2.4"/><line x1="150" y1="125" x2="150" y2="175" stroke="#000" stroke-width="2.4"/><line x1="135" y1="110" x2="65" y2="110" stroke="#000" stroke-width="2.4"/><circle cx="150" cy="110" r="15" fill="#fff" stroke="#2B5BAA" stroke-width="3"/><circle cx="150" cy="30" r="15" fill="#fff" stroke="#000" stroke-width="2.2"/><circle cx="250" cy="110" r="15" fill="#fff" stroke="#2B5BAA" stroke-width="3"/><circle cx="150" cy="190" r="15" fill="#fff" stroke="#000" stroke-width="2.2"/><circle cx="50" cy="110" r="15" fill="#fff" stroke="#2B5BAA" stroke-width="3"/></svg><p>A star: diameter <b>2</b></p></div><div><svg data-figure viewBox="0 0 500 220" width="420" height="184.8" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><line x1="45" y1="110" x2="125" y2="110" stroke="#000" stroke-width="2.4"/><line x1="155" y1="110" x2="235" y2="110" stroke="#000" stroke-width="2.4"/><line x1="265" y1="110" x2="345" y2="110" stroke="#000" stroke-width="2.4"/><line x1="375" y1="110" x2="455" y2="110" stroke="#000" stroke-width="2.4"/><circle cx="30" cy="110" r="15" fill="#fff" stroke="#2B5BAA" stroke-width="3"/><circle cx="140" cy="110" r="15" fill="#fff" stroke="#2B5BAA" stroke-width="3"/><circle cx="250" cy="110" r="15" fill="#fff" stroke="#2B5BAA" stroke-width="3"/><circle cx="360" cy="110" r="15" fill="#fff" stroke="#2B5BAA" stroke-width="3"/><circle cx="470" cy="110" r="15" fill="#fff" stroke="#2B5BAA" stroke-width="3"/></svg><p>A line of <var>n</var> = 5 vertices: diameter <b>4</b> = <var>n</var> − 1</p></div></div>
+<ul class="items">
+<li>With <var>n</var> vertices, the diameter is at most <b><var>n</var> − 1</b>, reached by a line.</li>
+<li>With no negative-weight cycle, a shortest path never repeats a vertex, so it has at most <var>n</var> − 1 edges. <span class="m">(With weights it can use more edges than the diameter, but never more than <var>n</var> − 1.)</span></li>
+<li>Round <var>i</var> settles every vertex whose shortest path has <var>i</var> edges, so <b><var>n</var> − 1 rounds</b> are always enough.</li>
+</ul>
+</div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

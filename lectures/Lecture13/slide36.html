@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellman–Ford: time complexity</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+table.tab { font-size:24px; }
+table.tab th { font-size:23px; }
+table.tab td, table.tab th { padding:10px 12px; line-height:1.3; }
+table.tab td.m { font-family:var(--serif); font-size:27px; white-space:nowrap; }
+table.tab td.n1 { white-space:nowrap; }
+ul.items { margin-top:28px; }
+ul.items > li { font-size:24px; margin:12px 0; line-height:1.35; }
+sup { font-size:0.65em; line-height:0; }
+.nw { white-space:nowrap; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Bellman–Ford: time complexity</div>
+<div class="frame">
+<table class="tab">
+<tr><th>Work</th><th class="c">Lines</th><th>Why</th><th class="c">Cost</th></tr>
+<tr><td class="n1">Initialization</td><td class="c n1">2–4</td><td>Touches every vertex once</td><td class="c m"><var>O</var>(<var>V</var>)</td></tr>
+<tr class="sep"><td class="n1"><var>n</var> − 1 rounds</td><td class="c n1">5–8</td><td>|<var>V</var>| − 1 rounds, each relaxing all |<var>E</var>| edges in <var>O</var>(<span class="rm">1</span>) time</td><td class="c m"><var>O</var>(<var>V</var><var>E</var>)</td></tr>
+<tr class="sep"><td class="n1">One more round</td><td class="c n1">9–12</td><td>One more pass over the edges</td><td class="c m"><var>O</var>(<var>E</var>)</td></tr>
+<tr class="sep"><td colspan="3"><b>Total</b></td><td class="c m"><b><var>O</var>(<var>V</var><var>E</var>)</b></td></tr>
+</table>
+<ul class="items">
+<li>Dijkstra takes <span class="nw"><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>V</var>)</span>. Bellman–Ford is slower, but handles negative weights and finds negative cycles.</li>
+<li>On a dense graph, <var>E</var> ≈ <var>V</var><sup>2</sup>, so the total is <span class="nw"><var>O</var>(<var>V</var><sup>3</sup>)</span>. Space: just <var>v.d</var> for each vertex, <span class="nw"><var>O</var>(<var>V</var>)</span>.</li>
+<li>If a round changes no <var>v.d</var>, the later rounds cannot change any either, so we may stop early.</li>
+</ul>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

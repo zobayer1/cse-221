@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So, can Dijkstra handle a negative-weight cycle?</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.dq { text-align:center; }
+.dq .ld { font-size:22px; color:var(--muted); margin-bottom:12px; }
+.dq .row { display:flex; justify-content:center; align-items:center; gap:14px; }
+.dq .tks { display:flex; }
+.dq .tks > span { width:56px; height:62px; border:1.5px solid var(--ink); margin-left:-1.5px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05; background:#fff; }
+.dq .tks > span:first-child { margin-left:0; }
+.dq .tks var { font-size:25px; }
+.dq .tks small { font-family:var(--serif); font-size:18px; color:var(--muted); }
+.dq .tks > span.rp { background:var(--red-t); }
+.dq .tks > span.rp small { color:#C62828; }
+.dq .more { font-family:var(--serif); font-size:34px; color:#C62828; }
+.dq .lp { font-size:19px; color:#C62828; margin-top:8px; }
+.dq ul.items { width:900px; margin:30px auto 0; text-align:left; font-size:23px; line-height:1.4; }
+.dq ul.items > li { margin:10px 0; }
+.dqa { margin-top:26px; font-size:28px; font-weight:700; color:var(--blue); }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">So, can Dijkstra handle a negative-weight cycle?<span class="ftag">Think</span></div>
+<div class="frame">
+<div class="dq">
+<p class="ld">What <code>EXTRACT-MIN</code> returns, pop after pop, on slide 29’s graph:</p>
+<div class="row"><div class="tks"><span><var>s</var><small>0</small></span><span><var>a</var><small>1</small></span><span><var>b</var><small>3</small></span><span><var>c</var><small>−1</small></span><span class="rp"><var>a</var><small>0</small></span><span class="rp"><var>b</var><small>2</small></span><span class="rp"><var>c</var><small>−2</small></span><span class="rp"><var>a</var><small>−1</small></span><span class="rp"><var>b</var><small>1</small></span><span class="rp"><var>c</var><small>−3</small></span></div><span class="more">⋯</span></div>
+<p class="lp">From the fifth pop on, it is the same cycle again, one lower each lap.</p>
+<ul class="items">
+<li>Each pop lowers the next vertex on the cycle and inserts it again, so <var>Q</var> is <b>never empty</b>.</li>
+<li>Dijkstra stops only when <var>Q</var> is empty. It has no limit like the <var>n</var> − 1 rounds of slide 32.</li>
+</ul>
+<p class="dqa">No: with a negative-weight cycle, Dijkstra never ends.</p>
+</div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

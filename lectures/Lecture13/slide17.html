@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijkstra’s algorithm</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.dj { display:grid; grid-template-columns:660px minmax(0,1fr); gap:44px; align-items:center; }
+.codebox { background:var(--tint); border-left:5px solid var(--blue); padding:14px 22px; }
+.codebox pre { font-size:19px; line-height:1.55; }
+.codebox .fn { font-weight:700; }
+.codebox .cm { color:var(--muted); }
+.codebox .ne { font-family:var(--serif); }
+.an { color:var(--blue); font-weight:600; font-size:15px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--sans); }
+.djr .k3 { font-size:15px; font-weight:700; color:var(--blue); letter-spacing:0.08em; text-transform:uppercase; padding-bottom:6px; border-bottom:2px solid var(--ink); }
+.djr .k3 + p { margin-top:8px; }
+.djr p { font-size:19px; line-height:1.45; color:var(--muted); margin-bottom:18px; }
+.djr p b { color:var(--ink); }
+.djr .block { margin-top:4px; }
+.djr .block .bb { font-size:19px; line-height:1.4; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Dijkstra’s algorithm</div>
+<div class="frame">
+<div class="dj"><div class="codebox"><pre class="code"><span class="ln">1</span><span class="fn">DIJKSTRA</span>(G, w, s)
+<span class="ln">2</span>    <span class="kw">for</span> each vertex v ∈ G.V            <span class="an">◃ start</span>
+<span class="ln">3</span>        v.d = ∞
+<span class="ln">4</span>        v.π = NIL
+<span class="ln">5</span>    s.d = 0
+<span class="ln">6</span>    Q = ∅
+<span class="ln">7</span>    <span class="fn">INSERT</span>(Q, s, 0)
+<span class="ln">8</span>    <span class="kw">while</span> Q <span class="ne">≠</span> ∅
+<span class="ln">9</span>        (u, k) = <span class="fn">EXTRACT-MIN</span>(Q)         <span class="an">◃ lowest first</span>
+<span class="ln">10</span>        <span class="kw">if</span> k == u.d                <span class="cm">// skip an old copy</span>
+<span class="ln">11</span>            <span class="kw">for</span> each v ∈ G.Adj[u]
+<span class="ln">12</span>                <span class="kw">if</span> v.d &gt; u.d + w(u, v)  <span class="an">◃ relax</span>
+<span class="ln">13</span>                    v.d = u.d + w(u, v)
+<span class="ln">14</span>                    v.π = u
+<span class="ln">15</span>                    <span class="fn">INSERT</span>(Q, v, v.d)   <span class="an">◃ insert again</span></pre></div><div class="djr">
+<div class="k3">Start · lines 2–7</div><p>Every <var>v.d</var> = ∞, except <var>s.d</var> = 0. <var>Q</var> holds only <var>s</var>.</p>
+<div class="k3">Lowest first · lines 9–10</div><p>Take the entry with the <b>lowest key</b>. If <var>u.d</var> has dropped since it went in, it is an old copy: skip it.</p>
+<div class="k3">Relax · lines 12–15</div><p>Lines 12–14 are <code>RELAX</code>. When <var>v.d</var> drops, <var>v</var> goes into <var>Q</var> <b>again</b> with its new key.</p>
+<div class="block alert"><div class="bt">Needs</div><div class="bb">every <var>w</var>(<var>u</var>, <var>v</var>) ≥ 0. Otherwise the lowest <var>v.d</var> may not be final.</div></div>
+</div></div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

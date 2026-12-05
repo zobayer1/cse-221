@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What about negative weights?</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.ng { display:grid; grid-template-columns:470px minmax(0,1fr); gap:56px; align-items:center; }
+.ng .block .bb { font-size:22px; line-height:1.4; }
+.ng ol.items { margin-top:20px; font-size:22px; line-height:1.35; }
+.ng ol.items > li { margin:9px 0; }
+.ng ol.items .r { color:#C62828; font-weight:700; }
+.nga { margin-top:30px; text-align:center; font-size:27px; font-weight:700; color:var(--blue); line-height:1.4; }
+.nga span { display:block; font-weight:400; font-size:21px; color:var(--muted); }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">What about negative weights?<span class="ftag">Think</span></div>
+<div class="frame">
+<div class="ng"><div><svg data-figure viewBox="0 0 500 300" width="470" height="282" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><line x1="83.7" y1="131.3" x2="215.4" y2="71.7" stroke="#000" stroke-width="2.4"/><polygon points="226.3,66.7 217.4,78.5 211.6,65.7" fill="#000"/><line x1="83.5" y1="153.1" x2="215.7" y2="215.7" stroke="#000" stroke-width="2.4"/><polygon points="226.5,220.9 211.8,221.6 217.8,209" fill="#000"/><line x1="276" y1="56" x2="402" y2="56" stroke="#000" stroke-width="2.4"/><polygon points="414,56 401,63 401,49" fill="#000"/><line x1="250" y1="206" x2="250" y2="94" stroke="#C62828" stroke-width="3.4"/><polygon points="250,82 257,95 243,95" fill="#C62828"/><rect x="142.2" y="83" width="25.5" height="32" fill="#fff"/><text x="155" y="108.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">2</text><rect x="142.2" y="171" width="25.5" height="32" fill="#fff"/><text x="155" y="196.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">4</text><rect x="332.2" y="40" width="25.5" height="32" fill="#fff"/><text x="345" y="65.2" text-anchor="middle" font-size="27" fill="#2B5BAA" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">1</text><rect x="221.5" y="128" width="57" height="32" fill="#fff"/><text x="250" y="153.2" text-anchor="middle" font-size="27" fill="#C62828" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-weight="700">−3</text><circle cx="250" cy="232" r="33" fill="none" stroke="#2B5BAA" stroke-width="3"/><circle cx="60" cy="142" r="26" fill="#000" stroke="#000" stroke-width="2.2"/><text x="60" y="150.5" text-anchor="middle" font-size="25" fill="#fff" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">0</text><text x="20" y="150" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">s</text><circle cx="250" cy="56" r="26" fill="#000" stroke="#000" stroke-width="2.2"/><text x="250" y="64.5" text-anchor="middle" font-size="25" fill="#fff" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">2</text><text x="250" y="19" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">a</text><circle cx="440" cy="56" r="26" fill="#000" stroke="#000" stroke-width="2.2"/><text x="440" y="64.5" text-anchor="middle" font-size="25" fill="#fff" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">3</text><text x="440" y="19" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">c</text><circle cx="250" cy="232" r="26" fill="#000" stroke="#000" stroke-width="2.2"/><text x="250" y="240.5" text-anchor="middle" font-size="25" fill="#fff" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">4</text><text x="250" y="292" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">b</text><text x="285" y="150" font-size="23" fill="#C62828" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">4 + (−3) = 1 &lt; 2</text></svg></div><div>
+<div class="block alert"><div class="bt">Recall slide 17</div><div class="bb">Dijkstra needs every <var>w</var>(<var>u</var>, <var>v</var>) ≥ 0. Here <var>w</var>(<var>b</var>, <var>a</var>) = −3.</div></div>
+<ol class="items">
+<li>Pop <var>s</var>: <var>a.d</var> = 2, <var>b.d</var> = 4.</li>
+<li>Pop <var>a</var>, the lowest: 2 is “final”. <var>c.d</var> = 3.</li>
+<li>Pop <var>c</var>.</li>
+<li>Pop <var>b</var>: <span class="r"><var>b</var> → <var>a</var> gives 4 + (−3) = 1 &lt; 2</span>.</li>
+</ol>
+</div></div>
+<p class="nga">We took <var>a</var> at 2 and called it final. Was it?<span>Slide 14 said weights ≥ 0 only add. A negative edge subtracts.</span></p>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today’s agenda</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.ag { display:grid; grid-template-columns:repeat(4,1fr); gap:30px; }
+.ag .c { border-top:2px solid var(--ink); padding-top:14px; }
+.ag .c b { font-family:var(--serif); font-weight:700; font-size:40px; color:var(--blue); line-height:1; }
+.ag .c h3 { font-family:var(--serif); font-weight:700; font-size:28px; margin-top:12px; line-height:1.15; min-height:64px; }
+.ag .c p { font-size:20px; color:var(--muted); margin-top:10px; line-height:1.45; min-height:87px; }
+.ag .c .t { display:inline-block; margin-top:14px; font-family:var(--serif); font-size:18px; color:var(--blue); border:1.5px solid var(--blue); border-radius:999px; padding:2px 12px; white-space:nowrap; }
+.agb { margin-top:44px; font-size:22px; color:var(--muted); line-height:1.5; }
+.agb b { color:var(--ink); font-weight:700; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Today’s agenda</div>
+<div class="frame">
+<div class="ag"><div class="c"><b>1</b><h3>Weighted graphs</h3><p>Weights on edges, the weight of a path, a road map, and the SSSP and APSP problems.</p><span class="t"><var>w</var>(<var>u</var>, <var>v</var>)</span></div><div class="c"><b>2</b><h3>Dijkstra’s algorithm</h3><p>Relax, take the lowest <var>v.d</var> next with a min-priority queue, a run and its cost.</p><span class="t">weights ≥ 0</span></div><div class="c"><b>3</b><h3>Negative weights</h3><p>Where they make sense, and why a negative-weight cycle breaks Dijkstra.</p><span class="t">δ = −∞</span></div><div class="c"><b>4</b><h3>Bellman–Ford</h3><p>Relax every edge <var>n</var> − 1 times, then check for a negative-weight cycle.</p><span class="t">any weights</span></div></div>
+<p class="agb">BFS in Lecture 10 found the <b>fewest edges</b>. Today edges have weights, and we want the <b>least total weight</b>.</p>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

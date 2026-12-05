@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bellman–Ford algorithm</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.dj { display:grid; grid-template-columns:660px minmax(0,1fr); gap:44px; align-items:center; }
+.codebox { background:var(--tint); border-left:5px solid var(--blue); padding:14px 22px; }
+.codebox pre { font-size:19px; line-height:1.6; }
+.codebox .fn { font-weight:700; }
+.an { color:var(--blue); font-weight:600; font-size:15px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--sans); }
+.djr .k3 { font-size:15px; font-weight:700; color:var(--blue); letter-spacing:0.08em; text-transform:uppercase; padding-bottom:6px; border-bottom:2px solid var(--ink); }
+.djr .k3 + p { margin-top:8px; }
+.djr p { font-size:19px; line-height:1.45; color:var(--muted); margin-bottom:18px; }
+.djr p b { color:var(--ink); }
+.djr p:last-child { margin-bottom:0; }
+.an var, .djr .k3 var { text-transform:none; font-size:1.15em; letter-spacing:0; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">The Bellman–Ford algorithm</div>
+<div class="frame">
+<div class="dj"><div class="codebox"><pre class="code"><span class="ln">1</span><span class="fn">BELLMAN-FORD</span>(G, w, s)
+<span class="ln">2</span>    <span class="kw">for</span> each vertex v ∈ G.V            <span class="an">◃ start</span>
+<span class="ln">3</span>        v.d = ∞
+<span class="ln">4</span>    s.d = 0
+<span class="ln">5</span>    <span class="kw">for</span> i = 1 <span class="kw">to</span> |G.V| − 1             <span class="an">◃ <var>n</var> − 1 rounds</span>
+<span class="ln">6</span>        <span class="kw">for</span> each edge (u, v) ∈ G.E
+<span class="ln">7</span>            <span class="kw">if</span> v.d &gt; u.d + w(u, v)      <span class="an">◃ relax</span>
+<span class="ln">8</span>                v.d = u.d + w(u, v)
+<span class="ln">9</span>    <span class="kw">for</span> each edge (u, v) ∈ G.E          <span class="an">◃ one more round</span>
+<span class="ln">10</span>        <span class="kw">if</span> v.d &gt; u.d + w(u, v)
+<span class="ln">11</span>            <span class="kw">return</span> FALSE                <span class="an">◃ negative cycle</span>
+<span class="ln">12</span>    <span class="kw">return</span> TRUE</pre></div><div class="djr">
+<div class="k3">Start · lines 2–4</div><p>Every <var>v.d</var> = ∞, except <var>s.d</var> = 0.</p>
+<div class="k3"><var>n</var> − 1 rounds · lines 5–8</div><p>Each round relaxes <b>every</b> edge, in any order. No priority queue.</p>
+<div class="k3">One more round · lines 9–11</div><p>If an edge still relaxes, return <b>FALSE</b>: a negative-weight cycle is reachable from <var>s</var>.</p>
+<div class="k3">Otherwise · line 12</div><p>Return <b>TRUE</b>: every <var>v.d</var> = δ(<var>s</var>, <var>v</var>), even with negative weights.</p>
+</div></div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

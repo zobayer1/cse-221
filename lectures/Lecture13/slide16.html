@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which data structure gives us the lowest v.d first?</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.pq .arr { text-align:center; font-size:21px; color:var(--muted); margin-bottom:14px; }
+.pq2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px; text-align:center; }
+.pq2 h3 { font-size:25px; font-weight:700; }
+.pq2 h3 span { font-weight:400; font-size:20px; color:var(--muted); margin-left:8px; }
+.lane { display:flex; align-items:center; justify-content:center; margin-top:14px; height:124px; }
+.ch > span, .tube > span { width:54px; height:60px; border:1.5px solid var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05; background:#fff; }
+.ch var, .tube var { font-size:26px; }
+.ch small, .tube small { font-family:var(--serif); font-size:19px; color:var(--muted); }
+.tube { display:flex; }
+.lane .lb { font-size:19px; font-weight:700; color:#B86E00; margin-right:6px; }
+.lane .ar { margin-right:8px; }
+.ch > span.pop, .tube > span.pop { background:#B86E00; border-color:#B86E00; color:#fff; position:relative; z-index:1; }
+.ch > span.pop small, .tube > span.pop small { color:#fff; }
+.tube > span + span { margin-left:-1.5px; }
+.bag { position:relative; width:260px; height:120px; border-radius:60px; background:var(--tint); border:2px solid var(--blue-l); }
+.bag > span { position:absolute; }
+.pq .ask { margin-top:16px; text-align:center; font-size:27px; font-weight:700; color:var(--blue); }
+.ops2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px; margin-top:26px; }
+.ops2 .op { border-top:2px solid var(--ink); padding-top:12px; }
+.ops2 .op > code { font-size:23px; font-weight:700; color:var(--blue); }
+.ops2 .op p { font-size:22px; margin-top:6px; line-height:1.35; }
+.ops2 .op p.w { font-size:20px; color:var(--muted); }
+.ops2 .op p code { font-size:18px; }
+.pq .nt { margin-top:22px; font-size:19px; color:var(--muted); text-align:center; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Which data structure gives us the lowest <var>v.d</var> first?</div>
+<div class="frame">
+<div class="pq">
+<p class="arr">Both hold the same three vertices, added in this order: <var>a</var> with 9, then <var>b</var> with 1, then <var>c</var> with 2.</p>
+<div class="pq2"><div>
+<h3>Queue <span>first in, first out</span></h3>
+<div class="lane"><span class="lb">out</span><svg class="ar" viewBox="0 0 64 20" width="64" height="20"><line x1="62" y1="10" x2="14" y2="10" stroke="#B86E00" stroke-width="3"/><polygon points="1,10 17,2 17,18" fill="#B86E00"/></svg><div class="tube"><span class="pop"><var>a</var><small>9</small></span><span><var>b</var><small>1</small></span><span><var>c</var><small>2</small></span></div></div>
+</div><div>
+<h3>Min-priority queue <span>lowest key first</span></h3>
+<div class="lane"><span class="lb">out</span><svg class="ar" viewBox="0 0 64 20" width="64" height="20"><line x1="62" y1="10" x2="14" y2="10" stroke="#B86E00" stroke-width="3"/><polygon points="1,10 17,2 17,18" fill="#B86E00"/></svg><div class="bag ch"><span class="pop" style="left:22px; top:28px"><var>b</var><small>1</small></span><span style="left:104px; top:10px"><var>a</var><small>9</small></span><span style="left:180px; top:46px"><var>c</var><small>2</small></span></div></div>
+</div></div>
+<p class="ask">If each holds these three, which comes out first?</p>
+<div class="ops2"><div class="op">
+<code>INSERT(Q, v, k)</code><p>adds <var>v</var> with key <var>k</var></p>
+<p class="w">When <code>RELAX</code> lowers <var>v.d</var>, insert <var>v</var> again with the new key. <var>v</var> can be in <var>Q</var> more than once.</p>
+</div><div class="op">
+<code>EXTRACT-MIN(Q)</code><p>removes and returns the entry with the lowest key</p>
+<p class="w">This takes the next vertex. An old copy, with a key above <var>v.d</var>, is skipped.</p>
+</div></div>
+<p class="nt">A binary min-heap does each operation in <span class="rm">O</span>(lg <var>n</var>) time.</p>
+</div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework: solution</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.sol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px; }
+.sol h3 { font-size:23px; font-weight:700; margin-bottom:6px; }
+table.bf { font-size:22px; }
+table.bf th, table.bf td { text-align:center; padding:4px 8px; font-family:var(--serif); }
+table.bf th { font-weight:400; }
+table.bf td.l { font-family:var(--sans); font-size:18px; color:var(--muted); text-align:left; white-space:nowrap; }
+table.bf td.m { color:#9a9da2; }
+table.bf td.ch { color:var(--blue); font-weight:700; }
+table.bf tr.ok td { background:var(--green-t); color:var(--green); font-family:var(--sans); font-size:19px; }
+table.bf tr.bad td { background:var(--red-t); color:#C62828; font-family:var(--sans); font-size:19px; }
+table.bf tr.ok td.l, table.bf tr.bad td.l { color:inherit; font-weight:700; }
+.sol p { margin-top:12px; font-size:20px; line-height:1.4; }
+.sol p .m { color:var(--muted); }
+.sol p b.g { color:var(--green); } .sol p b.r { color:#C62828; }
+.sfn { margin-top:22px; font-size:16px; color:var(--muted); text-align:center; }
+.sfn code { font-size:15px; color:var(--ink); }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Homework: solution</div>
+<div class="frame">
+<div class="sol"><div><h3>Graph A</h3>
+<table class="tab bf"><tr><th></th><th><var>t.d</var></th><th><var>x.d</var></th><th><var>y.d</var></th><th><var>z.d</var></th></tr><tr><td class="l">start</td><td class="m">∞</td><td class="m">∞</td><td class="m">∞</td><td class="m">∞</td></tr><tr><td class="l">round 1</td><td class="ch">4</td><td class="ch">5</td><td class="ch">7</td><td class="ch">15</td></tr><tr><td class="l">round 2</td><td class="">4</td><td class="">5</td><td class="">7</td><td class="ch">9</td></tr><tr><td class="l">round 3</td><td class="">4</td><td class="">5</td><td class="">7</td><td class="">9</td></tr><tr><td class="l">round 4</td><td class="">4</td><td class="">5</td><td class="">7</td><td class="">9</td></tr><tr class="ok"><td class="l">check</td><td colspan="4">nothing relaxes</td></tr></table>
+<p>Returns <b class="g">TRUE</b>. <span class="m">Nothing changes after round 2: every cycle has a positive weight, e.g. <var>t</var> → <var>y</var> → <var>t</var> = 8 − 3 = 5.</span></p>
+</div><div><h3>Graph B</h3>
+<table class="tab bf"><tr><th></th><th><var>t.d</var></th><th><var>x.d</var></th><th><var>y.d</var></th><th><var>z.d</var></th></tr><tr><td class="l">start</td><td class="m">∞</td><td class="m">∞</td><td class="m">∞</td><td class="m">∞</td></tr><tr><td class="l">round 1</td><td class="ch">−2</td><td class="ch">5</td><td class="ch">7</td><td class="ch">15</td></tr><tr><td class="l">round 2</td><td class="ch">−3</td><td class="ch">3</td><td class="ch">6</td><td class="ch">7</td></tr><tr><td class="l">round 3</td><td class="ch">−4</td><td class="ch">2</td><td class="ch">5</td><td class="ch">6</td></tr><tr><td class="l">round 4</td><td class="ch">−5</td><td class="ch">1</td><td class="ch">4</td><td class="ch">5</td></tr><tr class="bad"><td class="l">check</td><td colspan="4"><var>t</var> → <var>x</var>: −5 + 5 = 0 &lt; 1, still drops</td></tr></table>
+<p>Returns <b class="r">FALSE</b>. <span class="m">The cycle <var>t</var> → <var>y</var> → <var>t</var> = 8 − 9 = −1 lowers every value by 1 each round.</span></p>
+</div></div>
+<p class="sfn">Step through both runs in <code>bellman_ford_simulator.html</code>: the <b>No negative cycle</b> and <b>Negative cycle</b> presets.</p>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

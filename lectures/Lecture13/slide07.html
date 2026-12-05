@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which route is shorter? It depends on the weight</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.ans .block { font-size:24px; line-height:1.45; }
+.ans .fm { font-family:var(--serif); font-size:30px; text-align:center; margin:10px 0 4px; white-space:nowrap; }
+.ans .fm sub { font-size:0.6em; }
+.ans .lim { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1; margin:0 4px; }
+.ans .lim small { font-size:0.55em; }
+.ans .lim span { font-size:1.3em; }
+.rt { display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:48px; align-items:center; margin-top:30px; }
+.rt table.tab { font-size:24px; }
+.rt table.tab th, .rt table.tab td { text-align:center; }
+.rt table.tab th:first-child, .rt table.tab td:first-child { text-align:left; }
+.rt td.win { color:var(--blue); font-weight:700; }
+.rt td .rb { display:inline-flex; width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-family:var(--serif); font-weight:700; font-size:19px; align-items:center; justify-content:center; margin-right:10px; vertical-align:-3px; }
+.rt td .via { color:var(--muted); font-size:20px; }
+.rt .tk { font-size:23px; line-height:1.45; }
+.rt .tk p + p { margin-top:14px; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Which route is shorter? It depends on the weight</div>
+<div class="frame">
+<div class="ans">
+<div class="block"><div class="bt">Weight of a path</div><div class="bb">The weight of a path <var>p</var> = ⟨<var>v</var><sub>0</sub>, <var>v</var><sub>1</sub>, …, <var>v<sub>k</sub></var>⟩ is the sum of the weights of its edges:
+<div class="fm"><var>w</var>(<var>p</var>) = <var>w</var>(<var>v</var><sub>0</sub>, <var>v</var><sub>1</sub>) + <var>w</var>(<var>v</var><sub>1</sub>, <var>v</var><sub>2</sub>) + ⋯ + <var>w</var>(<var>v</var><sub><var>k</var>−1</sub>, <var>v<sub>k</sub></var>) = <span class="lim"><small><var>k</var></small><span>∑</span><small><var>i</var> = 1</small></span> <var>w</var>(<var>v</var><sub><var>i</var>−1</sub>, <var>v<sub>i</sub></var>)</div></div></div>
+<div class="rt"><table class="tab">
+<tr><th>Route</th><th>Weight = minutes</th><th>Weight = km</th></tr>
+<tr><td><span class="rb">A</span><span class="via">via Ahmed Sofa Sarani</span></td><td class="win">65</td><td>18.8</td></tr>
+<tr><td><span class="rb">B</span><span class="via">via N3</span></td><td>67</td><td class="win">15.3</td></tr>
+</table><div class="tk">
+<p>By time, <b>A</b> is shorter. By distance, <b>B</b> is.</p>
+<p>Google Maps marked A as the fastest route.</p>
+</div></div>
+</div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>
