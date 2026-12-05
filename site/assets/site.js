@@ -123,7 +123,7 @@
     var params = new URLSearchParams(location.search);
     var L = lec(params.get('l')) || S.lectures[0];
     var i = L.dir === params.get('l') ? Math.min(Math.max(parseInt(location.hash.slice(1), 10) || 1, 1), L.total) : 1;
-    var frame = document.getElementById('frame'), sel = document.getElementById('sel'), cnt = document.getElementById('cnt');
+    var sel = document.getElementById('sel'), cnt = document.getElementById('cnt');
     var prev = document.querySelectorAll('[data-go="-1"]'), next = document.querySelectorAll('[data-go="1"]');
     var idx = S.lectures.indexOf(L), prevL = S.lectures[idx - 1], nextL = S.lectures[idx + 1];
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -135,11 +135,75 @@
     var pdf = document.getElementById('pdf');
     if (L.pdf) pdf.href = 'lectures/' + L.dir + '/' + L.pdf; else pdf.remove();
 
+    // Each slide is its own page, and a fresh page draws its text only once its fonts have loaded.
+    // Loading it straight into the visible iframe showed a blank stage, then a slide without text,
+    // then the text: a flicker on every click. So there are three iframes, stacked: the front one
+    // shows the current slide, and the two hidden behind it hold the previous and the next slide,
+    // loaded ahead. A slide comes to the front only once its fonts and images are ready, so moving
+    // either way swaps at once, and a jump (menu, Home, End) keeps the old slide up until then.
+    var stage = document.getElementById('stage');
+    var front = document.getElementById('frame'), frames = [front];
+    for (var k = 0; k < 2; k++) {
+      var fr = document.createElement('iframe');
+      fr.title = 'Slide';
+      stage.insertBefore(fr, front);
+      frames.push(fr);
+    }
+    var tmo = null;
+    function hide(fr) { fr.classList.remove('front'); fr.inert = true; fr.setAttribute('aria-hidden', 'true'); }
+    function reveal(fr) { fr.classList.add('front'); fr.inert = false; fr.removeAttribute('aria-hidden'); }
+    function load(fr, n) { fr.dataset.n = n; delete fr.dataset.ok; fr.src = src(n); }
+    // The hidden iframe holding slide n, if any.
+    function holder(n) { return frames.filter(function (f) { return f !== front && +f.dataset.n === n; })[0]; }
+    // A hidden iframe free to load another slide: one not holding a slide in keep.
+    function spare(keep) {
+      var hidden = frames.filter(function (f) { return f !== front; });
+      return hidden.filter(function (f) { return keep.indexOf(+f.dataset.n) < 0; })[0] || hidden[0];
+    }
+    function toFront(fr) {
+      clearTimeout(tmo);
+      hide(front); front = fr; reveal(fr);
+      preload();
+    }
+    function preload() {   // the next slide first, then the previous one
+      [i + 1, i - 1].forEach(function (n) {
+        if (n >= 1 && n <= L.total && !holder(n) && +front.dataset.n !== n) load(spare([i - 1, i, i + 1]), n);
+      });
+    }
+    function ready(fr) {
+      fr.dataset.ok = '1';
+      if (fr !== front && +fr.dataset.n === i) toFront(fr);
+      else if (fr === front) preload();
+    }
+    frames.forEach(function (fr) {
+      hide(fr);
+      fr.addEventListener('load', function () {
+        var n = +fr.dataset.n, doc = null;
+        try { doc = fr.contentDocument; } catch (err) { /* file:// */ }
+        if (!doc || !doc.body || !doc.fonts) { ready(fr); return; }
+        if (doc.location.href.indexOf(src(n)) < 0) return;   // a load this frame has since moved on from
+        doc.addEventListener('keydown', onKey);   // keys work after clicking on the slide
+        swipe(doc);
+        void doc.body.offsetHeight;   // lay the slide out now, so it asks for every font it uses
+        doc.fonts.ready.then(function () { if (+fr.dataset.n === n) ready(fr); });
+      });
+    });
+    reveal(front);
+
     function show(n, push) {
       if (n < 1) { if (prevL) location.href = slideUrl(prevL.dir, prevL.total); return; }
       if (n > L.total) { if (nextL) location.href = slideUrl(nextL.dir, 1); return; }
       i = n;
-      frame.src = src(i);
+      if (!front.dataset.n) load(front, i);   // first slide: nothing to hide behind yet
+      else if (+front.dataset.n !== i) {
+        var fr = holder(i);
+        if (!fr) load(fr = spare([i - 1, i + 1]), i);
+        if (fr.dataset.ok) toFront(fr);
+        else {   // on a slow network, show the slide as it loads rather than wait for ever
+          clearTimeout(tmo);
+          tmo = setTimeout(function () { var h = holder(i); if (h) toFront(h); }, 2500);
+        }
+      }
       sel.value = i;
       cnt.textContent = i + ' / ' + L.total;
       prev.forEach(function (b) { b.disabled = i === 1 && !prevL; b.title = i === 1 && prevL ? 'Previous lecture' : 'Previous slide'; });
@@ -147,7 +211,6 @@
       document.getElementById('nextlec').hidden = !(i === L.total && nextL);
       var url = slideUrl(L.dir, i);
       if (push) history.pushState(null, '', url); else history.replaceState(null, '', url);
-      if (i < L.total) { var p = document.createElement('link'); p.rel = 'prefetch'; p.href = src(i + 1); document.head.appendChild(p); }
     }
     if (nextL) {
       var nl = document.getElementById('nextlec');
@@ -160,7 +223,6 @@
     sel.addEventListener('change', function () { show(parseInt(sel.value, 10), true); sel.blur(); });
     addEventListener('popstate', function () { show(parseInt(location.hash.slice(1), 10) || 1, false); });
 
-    var stage = document.getElementById('stage');
     function fullscreen() {
       if (document.fullscreenElement) document.exitFullscreen();
       else if (stage.requestFullscreen) stage.requestFullscreen();
@@ -190,10 +252,6 @@
     }
     document.addEventListener('keydown', onKey);
     swipe(document);
-    // The slide runs in a same-origin iframe; listen there too so keys work after clicking on it.
-    frame.addEventListener('load', function () {
-      try { frame.contentDocument.addEventListener('keydown', onKey); swipe(frame.contentDocument); } catch (err) { /* file:// */ }
-    });
     show(i, false);
   };
 
