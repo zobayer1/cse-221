@@ -1,38 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Bellman–Ford algorithm</title>
+<title>Why n − 1 rounds are enough</title>
 <link rel="stylesheet" href="../theme/theme.css"><style>
-.dj { display:grid; grid-template-columns:660px minmax(0,1fr); gap:44px; align-items:center; }
-.codebox { background:var(--tint); border-left:5px solid var(--blue); padding:14px 22px; }
-.codebox pre { font-size:19px; line-height:1.6; }
-.codebox .fn { font-weight:700; }
-.an { color:var(--blue); font-weight:600; font-size:15px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--sans); }
-.djr .k3 { font-size:15px; font-weight:700; color:var(--blue); letter-spacing:0.08em; text-transform:uppercase; padding-bottom:6px; border-bottom:2px solid var(--ink); }
-.djr .k3 + p { margin-top:8px; }
-.djr p { font-size:19px; line-height:1.45; color:var(--muted); margin-bottom:18px; }
-.djr p b { color:var(--ink); }
-.djr p:last-child { margin-bottom:0; }
-.an var, .djr .k3 var { text-transform:none; font-size:1.15em; letter-spacing:0; }
+.wn { text-align:center; }
+.wn .block { text-align:left; width:900px; margin:0 auto 26px; }
+.wn .block .bb { font-size:26px; line-height:1.4; text-align:center; }
+.wn .why { width:960px; margin:26px auto 0; font-size:22px; line-height:1.45; }
+.wn .cc { margin-top:22px; font-size:25px; font-weight:700; color:var(--blue); }
+.wn .m { margin-top:10px; font-size:18px; color:var(--muted); }
 </style></head>
 <body><div class="slide">
-<div class="frametitle">The Bellman–Ford algorithm</div>
+<div class="frametitle">Why <var>n</var> − 1 rounds are enough</div>
 <div class="frame">
-<div class="dj"><div class="codebox"><pre class="code"><span class="ln">1</span><span class="fn">BELLMAN-FORD</span>(G, w, s)
-<span class="ln">2</span>    <span class="kw">for</span> each vertex v ∈ G.V            <span class="an">◃ start</span>
-<span class="ln">3</span>        v.d = ∞
-<span class="ln">4</span>    s.d = 0
-<span class="ln">5</span>    <span class="kw">for</span> i = 1 <span class="kw">to</span> |G.V| − 1             <span class="an">◃ <var>n</var> − 1 rounds</span>
-<span class="ln">6</span>        <span class="kw">for</span> each edge (u, v) ∈ G.E
-<span class="ln">7</span>            <span class="kw">if</span> v.d &gt; u.d + w(u, v)      <span class="an">◃ relax</span>
-<span class="ln">8</span>                v.d = u.d + w(u, v)
-<span class="ln">9</span>    <span class="kw">for</span> each edge (u, v) ∈ G.E          <span class="an">◃ one more round</span>
-<span class="ln">10</span>        <span class="kw">if</span> v.d &gt; u.d + w(u, v)
-<span class="ln">11</span>            <span class="kw">return</span> FALSE                <span class="an">◃ negative cycle</span>
-<span class="ln">12</span>    <span class="kw">return</span> TRUE</pre></div><div class="djr">
-<div class="k3">Start · lines 2–4</div><p>Every <var>v.d</var> = ∞, except <var>s.d</var> = 0.</p>
-<div class="k3"><var>n</var> − 1 rounds · lines 5–8</div><p>Each round relaxes <b>every</b> edge, in any order. No priority queue.</p>
-<div class="k3">One more round · lines 9–11</div><p>If an edge still relaxes, return <b>FALSE</b>: a negative-weight cycle is reachable from <var>s</var>.</p>
-<div class="k3">Otherwise · line 12</div><p>Return <b>TRUE</b>: every <var>v.d</var> = δ(<var>s</var>, <var>v</var>), even with negative weights.</p>
-</div></div>
+<div class="wn">
+<div class="block example"><div class="bt">Key idea</div><div class="bb">Round <var>i</var> settles every vertex whose shortest path from <var>s</var> has <b><var>i</var> edges</b>.</div></div>
+<svg data-figure viewBox="0 0 1060 186" width="900" height="157.9" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><line x1="280" y1="46" x2="378" y2="46" stroke="#000" stroke-width="2.4"/><polygon points="390,46 377,53 377,39" fill="#000"/><line x1="450" y1="46" x2="548" y2="46" stroke="#000" stroke-width="2.4"/><polygon points="560,46 547,53 547,39" fill="#000"/><line x1="620" y1="46" x2="718" y2="46" stroke="#000" stroke-width="2.4"/><polygon points="730,46 717,53 717,39" fill="#000"/><line x1="790" y1="46" x2="948" y2="46" stroke="#000" stroke-width="2.4" stroke-dasharray="7 7"/><polygon points="960,46 947,53 947,39" fill="#000"/><circle cx="250" cy="46" r="30" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="250" y="55" text-anchor="middle" font-size="27" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1"><tspan font-style="italic">s</tspan></text><circle cx="420" cy="46" r="30" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="420" y="55" text-anchor="middle" font-size="27" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1"><tspan font-style="italic">v</tspan><tspan font-size="17" dy="6">1</tspan></text><circle cx="590" cy="46" r="30" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="590" y="55" text-anchor="middle" font-size="27" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1"><tspan font-style="italic">v</tspan><tspan font-size="17" dy="6">2</tspan></text><circle cx="760" cy="46" r="30" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="760" y="55" text-anchor="middle" font-size="27" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1"><tspan font-style="italic">v</tspan><tspan font-size="17" dy="6">3</tspan></text><circle cx="990" cy="46" r="30" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="990" y="55" text-anchor="middle" font-size="27" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1"><tspan font-style="italic">v</tspan><tspan font-size="17" dy="6"><tspan font-style="italic">k</tspan></tspan></text><line x1="20" y1="92" x2="1040" y2="92" stroke="#C9CCD1" stroke-width="1.5"/><text x="150" y="129" text-anchor="end" font-size="21" fill="#555">edges from <tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">s</tspan></text><text x="150" y="173" text-anchor="end" font-size="21" fill="#555">final after</text><text x="250" y="130" text-anchor="middle" font-size="25" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">0</text><text x="420" y="130" text-anchor="middle" font-size="25" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">1</text><text x="590" y="130" text-anchor="middle" font-size="25" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">2</text><text x="760" y="130" text-anchor="middle" font-size="25" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1">3</text><text x="990" y="130" text-anchor="middle" font-size="25" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1"><tspan font-style="italic">k</tspan></text><text x="250" y="173" text-anchor="middle" font-size="22" fill="#2B5BAA" font-weight="700">start</text><text x="420" y="173" text-anchor="middle" font-size="22" fill="#2B5BAA" font-weight="700">round 1</text><text x="590" y="173" text-anchor="middle" font-size="22" fill="#2B5BAA" font-weight="700">round 2</text><text x="760" y="173" text-anchor="middle" font-size="22" fill="#2B5BAA" font-weight="700">round 3</text><text x="990" y="173" text-anchor="middle" font-size="22" fill="#2B5BAA" font-weight="700">round <tspan font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">k</tspan></text></svg>
+<p class="why">Why? The vertex just before it on the path was settled in round <var>i</var> − 1, and round <var>i</var> relaxes <b>every</b> edge, including the one between them.</p>
+<p class="cc">A shortest path has at most <var>n</var> − 1 edges (slide 31), so <var>n</var> − 1 rounds settle every vertex.</p>
+<p class="m">Any edge order works; a good one settles several vertices per round. (CLRS Lemma 24.2, p. 652)</p>
+</div>
 </div>
 </div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>
