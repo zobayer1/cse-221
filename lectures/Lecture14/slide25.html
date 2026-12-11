@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disjoint sets: cost</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+table.tab { font-size:23px; }
+table.tab th { font-size:22px; }
+table.tab td, table.tab th { padding:10px 12px; line-height:1.3; }
+table.tab td.m { font-family:var(--serif); font-size:25px; white-space:nowrap; text-align:center; }
+table.tab th.c { text-align:center; }
+table.tab td .s { display:block; font-family:var(--sans); font-size:17px; color:var(--muted); }
+table.tab tr.best td { background:var(--tint-2); }
+ul.items { margin-top:26px; }
+ul.items > li { font-size:23px; margin:12px 0; line-height:1.4; }
+.cite { font-size:16px; color:var(--grey); margin-left:8px; }
+.nw { white-space:nowrap; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Disjoint sets: cost</div>
+<div class="frame">
+<table class="tab">
+<tr><th>Version</th><th class="c">One <code>FIND-SET</code></th><th class="c">Kruskal’s lines 6–9</th><th class="c">Kruskal in total</th></tr>
+<tr><td>Basic</td><td class="m"><var>O</var>(<var>n</var>)<span class="s">a chain</span></td><td class="m"><var>O</var>(<var>V</var><var>E</var>)</td><td class="m"><var>O</var>(<var>V</var><var>E</var>)</td></tr>
+<tr class="sep"><td>Union by rank</td><td class="m"><var>O</var>(<span class="rm">lg</span> <var>n</var>)<span class="s">height ≤ <span class="rm">lg</span> <var>n</var></span></td><td class="m"><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>V</var>)</td><td class="m"><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>V</var>)</td></tr>
+<tr class="sep best"><td>Union by rank and path compression</td><td class="m"><var>O</var>(α(<var>n</var>))<span class="s">on average, over many calls</span></td><td class="m"><var>O</var>(<var>E</var> α(<var>V</var>))</td><td class="m"><b><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>V</var>)</b></td></tr>
+</table>
+<ul class="items">
+<li><var>n</var> elements (<span class="nw"><var>n</var> = <var>V</var></span> in Kruskal): <var>m</var> operations take <span class="nw"><var>O</var>(<var>m</var> α(<var>n</var>))</span> in total.<span class="cite">(CLRS §21.3)</span></li>
+<li>α(<var>n</var>) grows so slowly that <span class="nw">α(<var>n</var>) ≤ 4</span> for any input we will ever see: each operation is <b>almost</b> <span class="nw"><var>O</var>(<span class="rm">1</span>)</span>.</li>
+<li>The sort still costs <span class="nw"><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>E</var>)</span>. If the edges come already sorted, Kruskal takes only <span class="nw"><var>O</var>(<var>E</var> α(<var>V</var>))</span>.</li>
+</ul>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

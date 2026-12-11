@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which root goes under?</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.wr { display:grid; grid-template-columns:540px minmax(0,1fr); gap:52px; align-items:center; }
+.wr .lead { font-size:21px; line-height:1.4; text-align:center; }
+.wr .two { display:flex; justify-content:center; gap:28px; margin-top:8px; }
+.wr .two > div { text-align:center; }
+.wr .two p { font-size:20px; margin-top:0; }
+.wr .two p.bad { color:var(--red); }
+.wr .chain { font-size:21px; line-height:1.4; text-align:center; margin-top:12px; }
+.op { font-family:var(--mono); font-weight:700; white-space:nowrap; }
+.nw { white-space:nowrap; }
+.wr .block .bb { font-size:22px; line-height:1.45; }
+.wr .block + .block { margin-top:20px; }
+.wr ul.items > li { margin:8px 0; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Which root goes under?</div>
+<div class="frame">
+<div class="wr"><div>
+<p class="lead">Basic <span class="op">UNION</span> ignores the trees’ heights:</p>
+<div class="two"><div><svg data-figure viewBox="0 0 290 380" width="250" height="327.6" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><rect x="30" y="40" width="240" height="330" rx="18" fill="#D3E0F4" stroke="#000" stroke-width="1.6"/><path d="M99,75 C80,35 140,35 123,72" fill="none" stroke="#000" stroke-width="2.2"/><polygon points="121,74 130.5,65 119.5,61" fill="#000"/><line x1="110" y1="153" x2="110" y2="130" stroke="#000" stroke-width="2.2"/><polygon points="110,117 117,130 103,130" fill="#000"/><line x1="110" y1="233" x2="110" y2="210" stroke="#000" stroke-width="2.2"/><polygon points="110,197 117,210 103,210" fill="#000"/><line x1="192.8" y1="161.3" x2="137.3" y2="116.9" stroke="#2B5BAA" stroke-width="3.2"/><polygon points="127.2,108.7 141.7,111.4 133,122.3" fill="#2B5BAA"/><line x1="210" y1="233" x2="210" y2="210" stroke="#000" stroke-width="2.2"/><polygon points="210,197 217,210 203,210" fill="#000"/><circle cx="110" cy="95" r="22" fill="#fff" stroke="#2B5BAA" stroke-width="4.5"/><text x="110" y="103.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">a</text><circle cx="110" cy="175" r="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="110" y="183.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">b</text><circle cx="110" cy="255" r="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="110" y="263.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">c</text><circle cx="210" cy="175" r="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="210" y="183.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">d</text><circle cx="210" cy="255" r="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="210" y="263.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">e</text></svg><p><span class="op">UNION</span>(<var>c</var>, <var>e</var>): height 2</p></div><div><svg data-figure viewBox="0 0 290 380" width="250" height="327.6" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><rect x="30" y="40" width="240" height="330" rx="18" fill="#D3E0F4" stroke="#000" stroke-width="1.6"/><path d="M179,75 C160,35 220,35 203,72" fill="none" stroke="#000" stroke-width="2.2"/><polygon points="201,74 210.5,65 199.5,61" fill="#000"/><line x1="220.2" y1="155.3" x2="205.7" y2="126.3" stroke="#000" stroke-width="2.2"/><polygon points="199.8,114.7 211.9,123.2 199.4,129.4" fill="#000"/><line x1="125.6" y1="159.4" x2="165.3" y2="119.7" stroke="#2B5BAA" stroke-width="3.2"/><polygon points="174.4,110.6 170.2,124.7 160.3,114.8" fill="#2B5BAA"/><line x1="110" y1="233" x2="110" y2="210" stroke="#000" stroke-width="2.2"/><polygon points="110,197 117,210 103,210" fill="#000"/><line x1="110" y1="313" x2="110" y2="290" stroke="#000" stroke-width="2.2"/><polygon points="110,277 117,290 103,290" fill="#000"/><circle cx="190" cy="95" r="22" fill="#fff" stroke="#2B5BAA" stroke-width="4.5"/><text x="190" y="103.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">d</text><circle cx="230" cy="175" r="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="230" y="183.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">e</text><circle cx="110" cy="175" r="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="110" y="183.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">a</text><circle cx="110" cy="255" r="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="110" y="263.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">b</text><circle cx="110" cy="335" r="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="110" y="343.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">c</text></svg><p class="bad"><span class="op">UNION</span>(<var>e</var>, <var>c</var>): height 3</p></div></div>
+<p class="chain">Bad orders build a chain: <span class="op">FIND-SET</span> takes <span class="nw"><var>n</var> − 1</span> steps.</p>
+</div><div>
+<div class="block"><div class="bt">Rank</div><div class="bb">Each node <var>x</var> keeps <var>x.rank</var>: the <b>height</b> of <var>x</var>, the number of edges on the longest path from <var>x</var> down to a leaf. <span class="op">MAKE-SET</span> sets <span class="nw"><var>x.rank</var> = 0</span>.</div></div>
+<div class="block"><div class="bt">Union by rank</div><div class="bb"><ul class="items">
+<li>The root of <b>smaller rank</b> goes under the other. Here <span class="nw"><var>a.rank</var> = 2</span> &gt; <span class="nw"><var>d.rank</var> = 1</span>, so <var>d</var> goes under <var>a</var>.</li>
+<li><b>Equal ranks:</b> either root goes under, and the new root’s rank grows by 1.</li>
+</ul></div></div>
+</div></div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

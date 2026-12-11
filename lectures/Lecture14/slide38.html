@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.ref { display:grid; grid-template-columns:200px 1fr; gap:48px; align-items:center; }
+.cover { box-shadow:0 3px 12px rgba(0,0,0,.3); border-radius:3px; overflow:hidden; }
+.cover img { display:block; width:100%; }
+.bib { font-size:21px; color:var(--muted); margin-bottom:14px; }
+.bib b { color:var(--ink); }
+.block .bb { padding:2px 22px 6px; }
+.sec { display:grid; grid-template-columns:1fr auto; gap:24px; padding:6px 0; border-bottom:1px solid var(--rule); align-items:baseline; font-size:21px; }
+.sec:last-child { border-bottom:none; }
+.sec > span { color:var(--muted); font-size:19px; white-space:nowrap; }
+.nw { white-space:nowrap; }
+.nt { margin-top:12px; font-size:17px; color:var(--muted); line-height:1.45; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">References</div>
+<div class="frame">
+<div class="ref"><div class="cover"><img src="thumbs/clrs.jpg" alt="Cover of Introduction to Algorithms"></div><div><p class="bib"><b>Introduction to Algorithms</b> (CLRS), 3rd edition<br>Cormen, Leiserson, Rivest and Stein</p><div class="block"><div class="bt">Read for this lecture</div><div class="bb"><div class="sec"><div>Minimum spanning trees <span class="muted small">Ch. 23: the wiring problem, <var>w</var>(<var>T</var>)</span></div><span>pp. 624–625</span></div><div class="sec"><div>§23.1 Growing a minimum spanning tree <span class="muted small">Theorem 23.1: our leaving-edge rule</span></div><span>p. 626</span></div><div class="sec"><div>§23.2 Kruskal’s algorithm <span class="muted small">MST-KRUSKAL, Figure 23.4, the running time</span></div><span>pp. 631–633</span></div><div class="sec"><div>§23.2 Prim’s algorithm <span class="muted small">MST-PRIM, Figure 23.5, the running time</span></div><span>pp. 634–636</span></div><div class="sec"><div>§21.1 Disjoint-set operations <span class="muted small"></span></div><span>pp. 561–562</span></div><div class="sec"><div>§21.3 Disjoint-set forests <span class="muted small">union by rank, path compression, the running time</span></div><span>pp. 568–572</span></div><div class="sec"><div>Chapter notes <span class="muted small">Borůvka (1926), Kruskal, Prim and Jarník</span></div><span>pp. 641–642</span></div></div></div><p class="nt">Try: Exercises 23.1-1 (p. 629), 23.2-1 (p. 637), 21.3-1 and 21.3-2 (p. 572). Our cycle rule is Exercise 23.1-5 (p. 629). Our <span class="nw">MST-PRIM</span> inserts a vertex again when its key drops and marks it with <var>v.intree</var>; CLRS’s (p. 634) puts every vertex in <var>Q</var> at the start and lowers keys in place. CLRS splits our UNION into UNION and LINK (p. 571). The village map is not in CLRS.</p></div></div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

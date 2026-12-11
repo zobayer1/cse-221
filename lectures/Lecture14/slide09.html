@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kruskal’s algorithm</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.kr { display:grid; grid-template-columns:auto minmax(0,1fr); gap:40px; align-items:center; }
+.codebox { background:var(--tint); border-left:5px solid var(--blue); padding:14px 22px; }
+.codebox pre { font-size:19px; line-height:1.6; }
+.codebox .fn { font-weight:700; }
+.codebox .ne { font-family:var(--serif); }
+.an { color:var(--blue); font-weight:600; font-size:15px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--sans); }
+.ds { font-family:var(--mono); font-weight:700; background:#F6E3C0; border-radius:3px; padding:0 3px; }
+.krr .k3 { font-size:15px; font-weight:700; color:var(--blue); letter-spacing:0.08em; text-transform:uppercase; padding-bottom:6px; border-bottom:2px solid var(--ink); }
+.krr .k3 + p { margin-top:8px; }
+.krr p { font-size:19px; line-height:1.45; color:var(--muted); margin-bottom:18px; }
+.krr p b { color:var(--ink); }
+.krr .block { margin-top:4px; }
+.krr .block .bb { display:flex; flex-wrap:wrap; gap:10px; font-size:19px; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Kruskal’s algorithm</div>
+<div class="frame">
+<div class="kr"><div class="codebox"><pre class="code"><span class="ln">1</span><span class="fn">MST-KRUSKAL</span>(G, w)
+<span class="ln">2</span>    A = ∅
+<span class="ln">3</span>    <span class="kw">for</span> each vertex v ∈ G.V                 <span class="an">◃ start</span>
+<span class="ln">4</span>        <span class="ds">MAKE-SET</span>(v)
+<span class="ln">5</span>    sort the edges of G.E into nondecreasing order by weight w
+<span class="ln">6</span>    <span class="kw">for</span> each edge (u, v) ∈ G.E, taken in nondecreasing order by weight
+<span class="ln">7</span>        <span class="kw">if</span> <span class="ds">FIND-SET</span>(u) <span class="ne">≠</span> <span class="ds">FIND-SET</span>(v)      <span class="an">◃ take or skip</span>
+<span class="ln">8</span>            A = A ∪ {(u, v)}
+<span class="ln">9</span>            <span class="ds">UNION</span>(u, v)
+<span class="ln">10</span>    <span class="kw">return</span> A</pre></div><div class="krr">
+<div class="k3">Start · lines 2–5</div><p><var>A</var>, the edges taken so far, starts <b>empty</b>. The edges are <b>sorted</b> by weight.</p>
+<div class="k3">Take or skip · lines 6–9</div><p>Edges come <b>lightest first</b>. Line 7 decides: <b>take</b> (<var>u</var>, <var>v</var>) into <var>A</var>, or <b>skip</b> it.</p>
+<div class="k3">Result · line 10</div><p><var>A</var> has <var>n</var> − 1 edges: an <b>MST</b>.</p>
+<div class="block"><div class="bt">Disjoint-set operations</div><div class="bb"><span class="ds">MAKE-SET</span><span class="ds">FIND-SET</span><span class="ds">UNION</span></div></div>
+</div></div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

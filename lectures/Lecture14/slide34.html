@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prim: time complexity</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+table.tab { font-size:24px; }
+table.tab th { font-size:23px; }
+table.tab td, table.tab th { padding:10px 12px; line-height:1.3; }
+table.tab td.m { font-family:var(--serif); font-size:27px; white-space:nowrap; }
+table.tab td.n1 { white-space:nowrap; }
+table.tab code { font-size:20px; }
+ul.items { margin-top:28px; }
+ul.items > li { font-size:24px; margin:12px 0; line-height:1.35; }
+sup { font-size:0.65em; line-height:0; }
+.nw { white-space:nowrap; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Prim: time complexity</div>
+<div class="frame">
+<table class="tab">
+<tr><th>Work</th><th class="c">Lines</th><th>Why</th><th class="c">Cost</th></tr>
+<tr><td class="n1">Initialization</td><td class="c n1">2–8</td><td>Touches every vertex once</td><td class="c m"><var>O</var>(<var>V</var>)</td></tr>
+<tr class="sep"><td class="n1">Queue work</td><td class="c n1">8, 10, 17</td><td>An entry goes in only when a key drops, at most once per edge, plus <var>r</var>. Each <code>INSERT</code> or <code>EXTRACT-MIN</code> costs <var>O</var>(<span class="rm">lg</span> <var>E</var>) on a binary heap</td><td class="c m"><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>E</var>)</td></tr>
+<tr class="sep"><td class="n1">Scanning lists</td><td class="c n1">13–17</td><td>A vertex joins the tree once, so each list is scanned once</td><td class="c m"><var>O</var>(<var>E</var>)</td></tr>
+<tr class="sep"><td colspan="3"><b>Total</b></td><td class="c m"><b><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>V</var>)</b></td></tr>
+</table>
+<ul class="items">
+<li><span class="rm">lg</span> <var>E</var> ≤ <span class="rm">lg</span> <var>V</var><sup>2</sup> = 2 <span class="rm">lg</span> <var>V</var>, so <span class="nw"><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>E</var>)</span> = <span class="nw"><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>V</var>)</span>. <var>G</var> is connected, so <var>E</var> ≥ <var>V</var> − 1, and the <var>O</var>(<var>V</var>) adds nothing.</li>
+<li>Kruskal also takes <span class="nw"><var>O</var>(<var>E</var> <span class="rm">lg</span> <var>V</var>)</span>: there the sort costs the most, here the queue.</li>
+<li>Space: <var>Q</var> holds at most <var>E</var> + 1 entries, so <span class="nw"><var>O</var>(<var>V</var> + <var>E</var>)</span>.</li>
+</ul>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prim’s algorithm</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.pr { display:grid; grid-template-columns:auto minmax(0,1fr); gap:40px; align-items:center; }
+.codebox { background:var(--tint); border-left:5px solid var(--blue); padding:14px 22px; }
+.codebox pre { font-size:18px; line-height:1.5; }
+.codebox .fn { font-weight:700; }
+.codebox .cm { color:var(--muted); }
+.codebox .ne { font-family:var(--serif); }
+.an { color:var(--blue); font-weight:600; font-size:15px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--sans); }
+.prr .k3 { font-size:15px; font-weight:700; color:var(--blue); letter-spacing:0.08em; text-transform:uppercase; padding-bottom:6px; border-bottom:2px solid var(--ink); }
+.prr .k3 + p { margin-top:8px; }
+.prr p { font-size:19px; line-height:1.45; color:var(--muted); margin-bottom:16px; }
+.prr p b { color:var(--ink); }
+.prr .block .bb { font-size:19px; line-height:1.4; }
+.nw { white-space:nowrap; }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Prim’s algorithm</div>
+<div class="frame">
+<div class="pr"><div class="codebox"><pre class="code"><span class="ln">1</span><span class="fn">MST-PRIM</span>(G, w, r)
+<span class="ln">2</span>    <span class="kw">for</span> each vertex v ∈ G.V                     <span class="an">◃ start</span>
+<span class="ln">3</span>        v.key = ∞
+<span class="ln">4</span>        v.π = NIL
+<span class="ln">5</span>        v.intree = FALSE
+<span class="ln">6</span>    r.key = 0
+<span class="ln">7</span>    Q = ∅
+<span class="ln">8</span>    <span class="fn">INSERT</span>(Q, r, 0)
+<span class="ln">9</span>    <span class="kw">while</span> Q <span class="ne">≠</span> ∅
+<span class="ln">10</span>        u = <span class="fn">EXTRACT-MIN</span>(Q)                <span class="an">◃ lightest first</span>
+<span class="ln">11</span>        <span class="kw">if</span> <span class="kw">not</span> u.intree               <span class="cm">// skip an old copy</span>
+<span class="ln">12</span>            u.intree = TRUE
+<span class="ln">13</span>            <span class="kw">for</span> each v ∈ G.Adj[u]
+<span class="ln">14</span>                <span class="kw">if</span> <span class="kw">not</span> v.intree <span class="kw">and</span> w(u, v) &lt; v.key   <span class="an">◃ lighter</span>
+<span class="ln">15</span>                    v.key = w(u, v)
+<span class="ln">16</span>                    v.π = u
+<span class="ln">17</span>                    <span class="fn">INSERT</span>(Q, v, v.key)</pre></div><div class="prr">
+<div class="k3">Start · lines 2–8</div><p>Every <var>v.key</var> = ∞, except <span class="nw"><var>r.key</var> = 0</span>. No vertex is in the tree. <var>Q</var> holds only <var>r</var>.</p>
+<div class="k3">Lightest first · lines 10–12</div><p><var>u</var> has the <b>lowest key</b>: its edge (<var>u</var>, <var>u</var>.π) is the lightest leaving the tree. <var>u</var> joins the tree. A later copy of <var>u</var> is skipped.</p>
+<div class="k3">Lighter · lines 14–17</div><p><var>v.key</var> is the weight of <var>v</var>’s lightest edge to the tree. If (<var>u</var>, <var>v</var>) is lighter, <var>v.key</var> drops and <var>v</var> goes into <var>Q</var> <b>again</b>.</p>
+<div class="block"><div class="bt">The MST</div><div class="bb">the edges (<var>v</var>, <var>v</var>.π) for every vertex <span class="nw"><var>v</var> ≠ <var>r</var></span></div></div>
+</div></div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>

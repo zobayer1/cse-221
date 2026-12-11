@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kruskal’s algorithm: the idea</title>
+<link rel="stylesheet" href="../theme/theme.css"><style>
+.k8 { display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:52px; align-items:center; }
+.k8 .bb { font-size:23px; line-height:1.45; }
+.k8 ol.items > li { margin:10px 0; }
+.k8 ul.items { margin-top:6px; }
+.k8 .pic { text-align:center; }
+.k8 .pic + .pic { margin-top:26px; }
+.k8 .pic p { font-size:20px; color:var(--muted); margin-top:2px; }
+.k8 .pic p b { color:var(--ink); }
+</style></head>
+<body><div class="slide">
+<div class="frametitle">Kruskal’s algorithm: the idea</div>
+<div class="frame">
+<div class="k8"><div class="block"><div class="bt">Idea</div><div class="bb"><ol class="items">
+<li>Start with <var>n</var> trees: every vertex on its own.</li>
+<li>Go through the edges from lightest to heaviest. For an edge <span style="white-space:nowrap">(<var>u</var>, <var>v</var>)</span>:
+<ul class="items"><li><var>u</var> and <var>v</var> in <b>different trees</b>: <b>take</b> it. The two trees join.</li>
+<li><var>u</var> and <var>v</var> in the <b>same tree</b>: <b>skip</b> it. It would close a cycle.</li></ul></li>
+<li>Once <var>n</var> − 1 edges are taken, one tree is left, and every later edge is skipped.</li>
+</ol></div></div><div>
+<div class="pic"><svg data-figure viewBox="0 0 500 180" width="400" height="144" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><line x1="165" y1="90" x2="335" y2="90" stroke="#F2D39B" stroke-width="16" stroke-linecap="round"/><line x1="71.4" y1="53.4" x2="143.6" y2="81.6" stroke="#2B5BAA" stroke-width="4"/><line x1="71.4" y1="126.6" x2="143.6" y2="98.4" stroke="#2B5BAA" stroke-width="4"/><line x1="356.4" y1="81.6" x2="428.6" y2="53.4" stroke="#2B5BAA" stroke-width="4"/><line x1="356.4" y1="98.4" x2="428.6" y2="126.6" stroke="#2B5BAA" stroke-width="4"/><line x1="188" y1="90" x2="312" y2="90" stroke="#2B5BAA" stroke-width="3" stroke-dasharray="10 7"/><circle cx="50" cy="45" r="23" fill="#D3E0F4" stroke="#000" stroke-width="2.2"/><circle cx="50" cy="135" r="23" fill="#D3E0F4" stroke="#000" stroke-width="2.2"/><circle cx="165" cy="90" r="23" fill="#D3E0F4" stroke="#000" stroke-width="2.2"/><text x="165" y="98.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">u</text><circle cx="335" cy="90" r="23" fill="#D9ECD7" stroke="#000" stroke-width="2.2"/><text x="335" y="98.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">v</text><circle cx="450" cy="45" r="23" fill="#D9ECD7" stroke="#000" stroke-width="2.2"/><circle cx="450" cy="135" r="23" fill="#D9ECD7" stroke="#000" stroke-width="2.2"/></svg><p><b>Different trees:</b> take <span style="white-space:nowrap">(<var>u</var>, <var>v</var>)</span></p></div>
+<div class="pic"><svg data-figure viewBox="0 0 500 180" width="400" height="144" font-family="CMU Sans Serif, KaTeX_Main, KaTeX_Size1"><line x1="60" y1="135" x2="320" y2="135" stroke="#F2D39B" stroke-width="16" stroke-linecap="round"/><line x1="78.9" y1="121.9" x2="171.1" y2="58.1" stroke="#2B5BAA" stroke-width="4"/><line x1="208.9" y1="58.1" x2="301.1" y2="121.9" stroke="#2B5BAA" stroke-width="4"/><line x1="340.6" y1="124.7" x2="429.4" y2="80.3" stroke="#2B5BAA" stroke-width="4"/><line x1="83" y1="135" x2="297" y2="135" stroke="#C62828" stroke-width="3" stroke-dasharray="10 7"/><circle cx="60" cy="135" r="23" fill="#D3E0F4" stroke="#000" stroke-width="2.2"/><text x="60" y="143.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">u</text><circle cx="190" cy="45" r="23" fill="#D3E0F4" stroke="#000" stroke-width="2.2"/><circle cx="320" cy="135" r="23" fill="#D3E0F4" stroke="#000" stroke-width="2.2"/><text x="320" y="143.5" text-anchor="middle" font-size="25" fill="#000" font-family="CMU Serif, KaTeX_Main, KaTeX_Size1" font-style="italic">v</text><circle cx="450" cy="70" r="23" fill="#D3E0F4" stroke="#000" stroke-width="2.2"/></svg><p><b>Same tree:</b> a path already joins <var>u</var> and <var>v</var>, so skip</p></div>
+</div></div>
+</div>
+</div><script src="deck.js"></script><script src="../theme/theme.js"></script></body></html>
