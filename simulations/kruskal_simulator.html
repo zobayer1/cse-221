@@ -201,15 +201,13 @@ Pseudocode matches the lecture slides.</p>
 const $=id=>document.getElementById(id);
 const K=s=>`<span class="kw">${s}</span>`, F=s=>`<span class="fn">${s}</span>`;
 const ln=(n,s)=>`<span class="ln">${n}</span>${s}`;
-// Line 6 is long, so it is shown on two lines under one highlight key.
 const CODE=[
   ['k1',ln(1,F('MST-KRUSKAL')+'(G, w)')],
   ['k2',ln(2,'    A = ∅')],
   ['k3',ln(3,'    '+K('for')+' each vertex v ∈ G.V')],
   ['k4',ln(4,'        '+F('MAKE-SET')+'(v)')],
   ['k5',ln(5,'    sort the edges of G.E into nondecreasing order by weight w')],
-  ['k6',ln(6,'    '+K('for')+' each edge (u, v) ∈ G.E, taken in nondecreasing')],
-  ['k6',ln('','        order by weight')],
+  ['k6',ln(6,'    '+K('for')+' each edge (u, v) ∈ G.E, in sorted order')],
   ['k7',ln(7,'        '+K('if')+' '+F('FIND-SET')+'(u) ≠ '+F('FIND-SET')+'(v)')],
   ['k8',ln(8,'            A = A ∪ {(u, v)}')],
   ['k9',ln(9,'            '+F('UNION')+'(u, v)')],

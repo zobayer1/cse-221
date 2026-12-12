@@ -24,7 +24,7 @@
 <span class="ln">3</span>    <span class="kw">for</span> each vertex v ∈ G.V                 <span class="an">◃ start</span>
 <span class="ln">4</span>        <span class="ds">MAKE-SET</span>(v)
 <span class="ln">5</span>    sort the edges of G.E into nondecreasing order by weight w
-<span class="ln">6</span>    <span class="kw">for</span> each edge (u, v) ∈ G.E, taken in nondecreasing order by weight
+<span class="ln">6</span>    <span class="kw">for</span> each edge (u, v) ∈ G.E, in sorted order
 <span class="ln">7</span>        <span class="kw">if</span> <span class="ds">FIND-SET</span>(u) <span class="ne">≠</span> <span class="ds">FIND-SET</span>(v)      <span class="an">◃ take or skip</span>
 <span class="ln">8</span>            A = A ∪ {(u, v)}
 <span class="ln">9</span>            <span class="ds">UNION</span>(u, v)
